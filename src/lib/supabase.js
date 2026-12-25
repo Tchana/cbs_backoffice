@@ -1,7 +1,12 @@
 import { createClient } from "@supabase/supabase-js";
 
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+// A local copy can be chosen while developing (scripts/local-db.ps1). Never available in a deployed build.
+export const DB_CHOICE_KEY = "cbs-db";
+export const localDbAvailable = Boolean(import.meta.env.DEV && import.meta.env.VITE_LOCAL_SUPABASE_URL);
+export const usingLocalDb = localDbAvailable && localStorage.getItem(DB_CHOICE_KEY) === "local";
+
+const supabaseUrl = usingLocalDb ? import.meta.env.VITE_LOCAL_SUPABASE_URL : import.meta.env.VITE_SUPABASE_URL;
+const supabaseAnonKey = usingLocalDb ? import.meta.env.VITE_LOCAL_SUPABASE_ANON_KEY : import.meta.env.VITE_SUPABASE_ANON_KEY;
 
 let supabase;
 try {
@@ -24,4 +29,4 @@ try {
   );
 }
 
-export { supabase };
+export { supabase, supabaseUrl };

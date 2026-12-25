@@ -17,6 +17,7 @@ const ForgotPasswordVerifyPage = () => {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [error, setError] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
+  const [isVerified, setIsVerified] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -34,7 +35,11 @@ const ForgotPasswordVerifyPage = () => {
     }
 
     try {
-      await runWithLoader(() => verifyPasswordResetOtp(emailFromQuery, otp));
+      // A code works once: after a refused password, only the password is sent again.
+      if (!isVerified) {
+        await runWithLoader(() => verifyPasswordResetOtp(emailFromQuery, otp));
+        setIsVerified(true);
+      }
       await runWithLoader(() => resetPasswordWithOtp(newPassword));
       setSuccessMessage("Password reset successful. You can now log in.");
       setTimeout(() => navigate("/login"), 1200);
@@ -49,7 +54,8 @@ const ForgotPasswordVerifyPage = () => {
         <Components.Form onSubmit={handleSubmit}>
           <Components.Title>Verify OTP</Components.Title>
           <p className="text-sm text-gray-600 mb-2 text-center">
-            Enter the OTP sent to <strong>{emailFromQuery || "your email"}</strong>
+            If <strong>{emailFromQuery || "this email"}</strong> is an admin account, a code
+            was sent to it. Enter it below.
           </p>
           {error && <div className="text-red-500 mb-4">{error}</div>}
           {successMessage && <div className="text-green-500 mb-4">{successMessage}</div>}

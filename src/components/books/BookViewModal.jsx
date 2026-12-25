@@ -2,6 +2,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { BookOpen, FileText, Globe, Lock, Tag, User, X } from "lucide-react";
 import { createPortal } from "react-dom";
 import { useEffect } from "react";
+import { openFile } from "../../lib/files";
 
 const DetailField = ({ label, value, className = "" }) => (
   <div className={className}>
@@ -36,8 +37,8 @@ const BookViewModal = ({ book, onClose, onEdit, canEdit = false }) => {
     };
   }, []);
 
-  const openFile = () => {
-    if (book.book) window.open(book.book, "_blank", "noopener,noreferrer");
+  const handleOpenBook = () => {
+    openFile(book.book);
   };
 
   return createPortal(
@@ -149,7 +150,7 @@ const BookViewModal = ({ book, onClose, onEdit, canEdit = false }) => {
                       <p className="text-sm font-medium text-gray-100">Book document</p>
                       <button
                         type="button"
-                        onClick={openFile}
+                        onClick={handleOpenBook}
                         className="mt-3 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-indigo-500"
                       >
                         Open book file

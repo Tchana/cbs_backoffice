@@ -6,6 +6,7 @@ import {
   getUserPaymentHistory,
   getUserTotalOwed,
   PAYMENT_METHODS,
+  paymentMethodLabel,
   PAYMENT_TYPE_LABELS,
   recordUserPayment,
 } from "../../services/PaymentManagement";
@@ -330,7 +331,7 @@ const UserPaymentsPanel = ({ user, onPaymentRecorded }) => {
                       {formatAmount(payment.amount, payment.currency)}
                     </td>
                     <td className="px-3 py-2 capitalize text-gray-300">
-                      {payment.payment_method?.replace("_", " ")}
+                      {paymentMethodLabel(payment.payment_method)}
                     </td>
                     <td className="px-3 py-2 text-gray-400">{payment.reference || "—"}</td>
                   </tr>

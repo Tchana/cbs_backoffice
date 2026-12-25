@@ -3,6 +3,7 @@ import {
   getAllPaymentRecords,
   getFinancePaymentStats,
   PAYMENT_TYPE_LABELS,
+  paymentMethodLabel,
 } from "../../services/PaymentManagement";
 import LoadingSpinner from "../common/LoadingSpinner";
 
@@ -12,6 +13,7 @@ const formatAmount = (amount, currency = "XAF") =>
 const RECORD_FILTERS = [
   { key: "all", label: "All payments" },
   { key: "school_fee", label: "School fees" },
+  { key: "registration_fee", label: "Registration" },
   { key: "library_fee", label: "Library fees" },
 ];
 
@@ -239,7 +241,7 @@ const FinanceRecordsPanel = () => {
                       {formatAmount(payment.amount, payment.currency)}
                     </td>
                     <td className="px-3 py-2 capitalize text-gray-300">
-                      {payment.payment_method?.replace("_", " ") || "—"}
+                      {paymentMethodLabel(payment.payment_method) || "—"}
                     </td>
                     <td className="px-3 py-2 text-gray-400">{payment.reference || "—"}</td>
                   </tr>

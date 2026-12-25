@@ -9,6 +9,7 @@ import {
 } from "../../services/SettingsManagement";
 import { getUserAccessStatus } from "../../services/PaymentManagement";
 import UserPaymentsPanel from "./UserPaymentsPanel";
+import { CoursesPanel, FeesPanel } from "../registrar/StudentRecord";
 
 const DetailField = ({ label, value, className = "" }) => (
   <div className={className}>
@@ -340,10 +341,17 @@ const UserViewModal = ({ user, onClose, onAccessUpdated }) => {
 
             {showAccessControls && (
               <SectionCard title="Payments">
-                <UserPaymentsPanel
-                  user={user}
-                  onPaymentRecorded={refreshAccessStatus}
-                />
+                {user.role === "student" ? (
+                  <FeesPanel studentId={user.id} onChanged={refreshAccessStatus} />
+                ) : (
+                  <UserPaymentsPanel user={user} onPaymentRecorded={refreshAccessStatus} />
+                )}
+              </SectionCard>
+            )}
+
+            {showAccessControls && user.role === "student" && (
+              <SectionCard title="Courses">
+                <CoursesPanel studentId={user.id} />
               </SectionCard>
             )}
           </div>

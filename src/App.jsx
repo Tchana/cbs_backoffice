@@ -1,7 +1,8 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Route, Routes, Navigate } from "react-router-dom";
 
 import { supabase } from "./lib/supabase";
+import { isStaffRole, passwordReset } from "./lib/auth";
 import Sidebar from "./components/common/Sidebar";
 import OverviewPage from "./pages/OverviewPage";
 import CoursesPage from "./pages/CoursesPage";
@@ -14,6 +15,7 @@ import AnnouncementsPage from "./pages/AnnouncementsPage";
 import ForumPage from "./pages/ForumPage";
 import LessonsPage from "./pages/LessonsPage";
 import FinancePage from "./pages/FinancePage";
+import RegistrarPage from "./pages/RegistrarPage";
 import AdminRoute from "./components/common/AdminRoute";
 import AuthPage from "./components/authentication/LoginSignup";
 import AccountInfoPage from "./pages/AccountInfoPage";
@@ -36,6 +38,7 @@ const AuthenticatedLayout = () => (
         <Route path="/users" element={<UsersPage />} />
         <Route path="/students" element={<Navigate to="/users" replace />} />
         <Route path="/teachers" element={<TeacherPage />} />
+        <Route path="/registrar" element={<RegistrarPage />} />
         <Route path="/course" element={<CoursesPage />} />
         <Route path="/lessons" element={<LessonsPage />} />
         <Route path="/books" element={<BooksPage />} />
@@ -59,39 +62,59 @@ const AuthenticatedLayout = () => (
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
+  const staffUserId = useRef(null);
 
   useEffect(() => {
+    let active = true;
+
+    const clearAuth = () => {
+      staffUserId.current = null;
+      localStorage.removeItem("authToken");
+      localStorage.removeItem("role");
+      localStorage.removeItem("userId");
+      localStorage.setItem("auth", "false");
+      setIsAuthenticated(false);
+    };
+
+    // Students and library users have valid sessions too, so the role is checked before letting anyone in.
+    const applySession = async (session) => {
+      if (!session) {
+        clearAuth();
+        return;
+      }
+
+      if (staffUserId.current !== session.user.id) {
+        const { data: profile, error } = await supabase
+          .from("profiles")
+          .select("role")
+          .eq("id", session.user.id)
+          .maybeSingle();
+        if (!active) return;
+
+        if (error || !isStaffRole(profile?.role)) {
+          clearAuth();
+          if (!error) await supabase.auth.signOut({ scope: "local" });
+          return;
+        }
+
+        staffUserId.current = session.user.id;
+        localStorage.setItem("role", JSON.stringify(profile.role));
+        localStorage.setItem("userId", session.user.id);
+      }
+
+      localStorage.setItem("authToken", session.access_token);
+      localStorage.setItem("auth", "true");
+      setIsAuthenticated(true);
+    };
+
     const checkAuth = async () => {
       try {
         const { data: { session }, error } = await supabase.auth.getSession();
 
-        if (error || !session) {
-          localStorage.removeItem("authToken");
-          localStorage.setItem("auth", "false");
-          setIsAuthenticated(false);
-          setIsLoading(false);
-          return;
-        }
-
-        localStorage.setItem("authToken", session.access_token);
-        localStorage.setItem("auth", "true");
-
-        const { data: profile } = await supabase
-          .from("profiles")
-          .select("role")
-          .eq("id", session.user.id)
-          .single();
-
-        if (profile?.role) {
-          localStorage.setItem("role", JSON.stringify(profile.role));
-        }
-
-        setIsAuthenticated(true);
+        await applySession(error ? null : session);
       } catch (err) {
         console.error("Auth check failed:", err);
-        localStorage.removeItem("authToken");
-        localStorage.setItem("auth", "false");
-        setIsAuthenticated(false);
+        clearAuth();
       } finally {
         setIsLoading(false);
       }
@@ -103,15 +126,14 @@ function App() {
     try {
       const { data } = supabase.auth.onAuthStateChange(
         (_event, session) => {
-          if (!session) {
-            localStorage.removeItem("authToken");
-            localStorage.setItem("auth", "false");
-            setIsAuthenticated(false);
-          } else {
-            localStorage.setItem("authToken", session.access_token);
-            localStorage.setItem("auth", "true");
-            setIsAuthenticated(true);
-          }
+          // Supabase calls must not run inside this callback: they would wait for each other.
+          setTimeout(() => {
+            if (!active || passwordReset.active) return;
+            applySession(session).catch((err) => {
+              console.error("Auth check failed:", err);
+              clearAuth();
+            });
+          }, 0);
         }
       );
       subscription = data.subscription;
@@ -119,7 +141,10 @@ function App() {
       subscription = null;
     }
 
-    return () => subscription?.unsubscribe();
+    return () => {
+      active = false;
+      subscription?.unsubscribe();
+    };
   }, []);
 
   if (isLoading) {

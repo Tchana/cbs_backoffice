@@ -284,8 +284,8 @@ const FinancePage = () => {
                 Student school fee (XAF)
               </label>
               <p className="mt-1 text-sm text-gray-400">
-                Flat annual school fee for students. Includes library access. Students may pay
-                in installments; access blocking uses the remaining balance.
+                Applies only to students not yet registered for an academic year. Registered
+                students use the fees set under Students &amp; Fees, Academic years.
               </p>
               <div className="mt-3 flex flex-wrap items-center gap-2">
                 <input

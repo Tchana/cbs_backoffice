@@ -17,7 +17,8 @@ import {
   MessageSquare
   ,
   ChevronDown,
-  Wallet
+  Wallet,
+  GraduationCap
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
@@ -28,6 +29,7 @@ const ADMIN_SIDEBAR_ITEMS = [
   { name: "Overview", icon: BarChart2, color: "#6366f1", href: "/overview" },
   { name: "Admin", icon: Users, color: "#EC4899", href: "/admin" },
   { name: "Users", icon: Users, color: "#EC48FC", href: "/users" },
+  { name: "Students & Fees", icon: GraduationCap, color: "#22C55E", href: "/registrar" },
   { name: "Teachers", icon: Users, color: "#EC8899", href: "/teachers" },
   { name: "Courses", icon: BookCopyIcon, color: "#8B5CF6", href: "/course" },
   { name: "Lessons", icon: BookOpenCheck, color: "#8B5CF6", href: "/lessons" },
@@ -46,6 +48,7 @@ const ADMIN_SIDEBAR_ITEMS = [
 
 const TEACHER_SIDEBAR_ITEMS = [
   { name: "Users", icon: Users, color: "#EC48FC", href: "/users" },
+  { name: "Attendance", icon: GraduationCap, color: "#22C55E", href: "/registrar" },
   { name: "Teachers", icon: Users, color: "#EC8899", href: "/teachers" },
   { name: "Courses", icon: BookCopyIcon, color: "#8B5CF6", href: "/course" },
   { name: "Lessons", icon: BookOpenCheck, color: "#8B5CF6", href: "/lessons" },

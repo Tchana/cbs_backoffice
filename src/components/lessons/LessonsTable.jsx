@@ -6,6 +6,7 @@ import { GetCourses } from "../../services/CourseManagement";
 import { useApiLoader } from "../../contexts/ApiLoaderContext";
 import LessonViewModal from "./LessonViewModal";
 import LessonFormModal from "./LessonFormModal";
+import { canManageCourse } from "../../lib/auth";
 
 const TRUNCATED_COLUMN = "max-w-[200px]";
 
@@ -40,6 +41,7 @@ const LessonsTable = ({ updateLessonsStats }) => {
           ...lesson,
           courseTitle: course.title,
           courseId: course.id,
+          canManage: canManageCourse(course),
         }))
       );
       setLessonsList(allLessons);
@@ -265,7 +267,7 @@ const LessonsTable = ({ updateLessonsStats }) => {
             formValues={formValues}
             setFormValues={setFormValues}
             handleInputChange={handleInputChange}
-            allCourses={allCourses}
+            allCourses={allCourses.filter(canManageCourse)}
             title={editingLessonId ? "Edit lesson" : "Create lesson"}
             submitLabel={editingLessonId ? "Save changes" : "Create lesson"}
             isEdit={Boolean(editingLessonId)}
@@ -342,20 +344,24 @@ const LessonsTable = ({ updateLessonsStats }) => {
                       >
                         <Eye size={18} />
                       </button>
-                      <button
-                        onClick={() => handleEditClick(lesson)}
-                        className="text-indigo-400 hover:text-indigo-300 mr-2"
-                        title="Edit lesson"
-                      >
-                        <Edit size={18} />
-                      </button>
-                      <button
-                        onClick={() => handleDeleteClick(lesson)}
-                        className="text-red-400 hover:text-red-300"
-                        title="Delete lesson"
-                      >
-                        <Trash2 size={18} />
-                      </button>
+                      {lesson.canManage && (
+                        <>
+                          <button
+                            onClick={() => handleEditClick(lesson)}
+                            className="text-indigo-400 hover:text-indigo-300 mr-2"
+                            title="Edit lesson"
+                          >
+                            <Edit size={18} />
+                          </button>
+                          <button
+                            onClick={() => handleDeleteClick(lesson)}
+                            className="text-red-400 hover:text-red-300"
+                            title="Delete lesson"
+                          >
+                            <Trash2 size={18} />
+                          </button>
+                        </>
+                      )}
                     </>
                   )}
                 </td>

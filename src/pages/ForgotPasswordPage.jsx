@@ -1,10 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useApiLoader } from "../contexts/ApiLoaderContext";
-import {
-  sendPasswordResetOtp,
-  validateAdminEmailForReset,
-} from "../services/AuthenticationManagement";
+import { sendPasswordResetOtp } from "../services/AuthenticationManagement";
 import * as Components from "../components/authentication/Components";
 
 const ForgotPasswordPage = () => {
@@ -17,7 +14,6 @@ const ForgotPasswordPage = () => {
     e.preventDefault();
     setError("");
     try {
-      await runWithLoader(() => validateAdminEmailForReset(email));
       await runWithLoader(() => sendPasswordResetOtp(email));
       navigate(`/forgot-password/verify?email=${encodeURIComponent(email)}`);
     } catch (err) {

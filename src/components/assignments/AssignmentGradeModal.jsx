@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { openFile } from "../../lib/files";
 import { AnimatePresence, motion } from "framer-motion";
 import { X, Save } from "lucide-react";
 import { useApiLoader } from "../../contexts/ApiLoaderContext";
@@ -176,14 +177,13 @@ const AssignmentGradeModal = ({ assignment, onClose, onSaved }) => {
                               Open PDF answer
                             </p>
                             {a.student_answer_pdf_url ? (
-                              <a
-                                href={a.student_answer_pdf_url}
-                                target="_blank"
-                                rel="noreferrer"
+                              <button
+                                type="button"
+                                onClick={() => openFile(a.student_answer_pdf_url)}
                                 className="text-indigo-300 hover:text-indigo-200 text-sm underline"
                               >
                                 View PDF
-                              </a>
+                              </button>
                             ) : (
                               <span className="text-gray-400 text-sm">
                                 No PDF

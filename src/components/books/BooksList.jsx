@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { openFile } from "../../lib/files";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Search,
@@ -281,7 +282,7 @@ const BookList = ({ updateBookStats }) => {
   };
 
   const openBook = (bookUrl) => {
-    if (bookUrl) window.open(bookUrl, "_blank", "noopener,noreferrer");
+    openFile(bookUrl);
   };
 
   if (isLoading) {

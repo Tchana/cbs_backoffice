@@ -125,7 +125,8 @@ Deno.serve(async (req) => {
     }
 
     if (newUser.user?.id) {
-      const updates: Record<string, unknown> = {};
+      // The database creates accounts as students; the server key grants the requested role.
+      const updates: Record<string, unknown> = { role };
       if (phone) updates.phone = phone;
       if (vocation) updates.vocation = vocation;
       if (testimony) updates.testimony = testimony;

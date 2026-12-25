@@ -1,5 +1,6 @@
 import { supabase } from "../lib/supabase";
 import { FunctionsHttpError } from "@supabase/supabase-js";
+import { isStaffRole, passwordReset } from "../lib/auth";
 
 export const login = async (email, password) => {
   let data, error;
@@ -30,16 +31,20 @@ export const login = async (email, password) => {
   const session = data.session;
   if (!session) throw new Error("No session returned");
 
-  const { data: profile } = await supabase
+  const { data: profile, error: profileError } = await supabase
     .from("profiles")
     .select("id, email, first_name, last_name, role, avatar_url")
     .eq("id", session.user.id)
-    .single();
+    .maybeSingle();
 
-  const role = profile?.role ?? "teacher";
-  if (role === "student") {
-    await supabase.auth.signOut();
-    throw new Error("Student account can't be logged in");
+  const role = profile?.role;
+  if (profileError || !isStaffRole(role)) {
+    await supabase.auth.signOut({ scope: "local" });
+    throw new Error(
+      profileError
+        ? "Your account could not be checked. Please try again."
+        : "This space is for teachers and administrators. Please use the mobile app."
+    );
   }
 
   return {
@@ -122,6 +127,14 @@ export const createUserAsAdmin = async (
   }
 
   const userId = data?.id;
+  // The database creates every new account as a student or library user; an admin grants other roles.
+  if (userId) {
+    const { error: roleError } = await supabase
+      .from("profiles")
+      .update({ role: role || "teacher" })
+      .eq("id", userId);
+    if (roleError) throw new Error(`Account created, but its role was not set: ${roleError.message}`);
+  }
   if (userId && p_image && typeof p_image.name === "string") {
     const fileExt = p_image.name.split(".").pop();
     const fileName = `${userId}/avatar.${fileExt}`;
@@ -202,26 +215,14 @@ export const sendPasswordResetOtp = async (email) => {
     },
   });
 
-  if (error) {
-    throw new Error(error.message || "Failed to send OTP");
-  }
-};
-
-export const validateAdminEmailForReset = async (email) => {
-  const { data, error } = await supabase.functions.invoke("validate-admin-reset", {
-    body: { email },
-  });
-
-  if (error) {
-    throw new Error(error.message || "Failed to validate account");
-  }
-
-  if (data?.error) {
-    throw new Error(data.error);
+  // Never say whether the account exists: only connection and server problems are reported.
+  if (error && (!error.status || error.status >= 500)) {
+    throw new Error("The code could not be sent. Please try again later.");
   }
 };
 
 export const verifyPasswordResetOtp = async (email, token) => {
+  passwordReset.active = true;
   const { data, error } = await supabase.auth.verifyOtp({
     email,
     token,
@@ -229,11 +230,24 @@ export const verifyPasswordResetOtp = async (email, token) => {
   });
 
   if (error) {
+    passwordReset.active = false;
     throw new Error(error.message || "Invalid OTP");
   }
 
   if (!data?.session) {
     throw new Error("OTP verification failed. No session returned.");
+  }
+
+  // Checked only once the person has proved the mailbox is theirs.
+  const { data: profile } = await supabase
+    .from("profiles")
+    .select("role")
+    .eq("id", data.session.user.id)
+    .maybeSingle();
+  if (profile?.role !== "admin") {
+    await supabase.auth.signOut({ scope: "local" });
+    passwordReset.active = false;
+    throw new Error("Only admin accounts can reset their password here.");
   }
 };
 
@@ -247,4 +261,5 @@ export const resetPasswordWithOtp = async (newPassword) => {
   }
 
   await supabase.auth.signOut();
+  passwordReset.active = false;
 };

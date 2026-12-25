@@ -21,6 +21,8 @@ import {
   getCourseComments,
 } from "../../services/CourseContentManagement";
 import { useState, useEffect } from "react";
+import { openFile } from "../../lib/files";
+import { canManageCourse } from "../../lib/auth";
 import { createPortal } from "react-dom";
 import { useApiLoader } from "../../contexts/ApiLoaderContext";
 import RichTextDisplay from "../common/RichTextDisplay";
@@ -37,6 +39,7 @@ const CourseViewModal = ({ course, onClose, onLessonChange }) => {
   const runWithLoader = useApiLoader().runWithLoader;
   if (!course) return null;
 
+  const canManage = canManageCourse(course);
   const [isCreatingLesson, setIsCreatingLesson] = useState(false);
   const [lessonTitle, setLessonTitle] = useState("");
   const [lessonDescription, setLessonDescription] = useState("");
@@ -169,7 +172,7 @@ const CourseViewModal = ({ course, onClose, onLessonChange }) => {
   };
 
   const handleFileOpen = (fileUrl) => {
-    window.open(fileUrl, "_blank");
+    openFile(fileUrl);
   };
 
   const handleEditLesson = async (lessonId) => {
@@ -364,13 +367,15 @@ const CourseViewModal = ({ course, onClose, onLessonChange }) => {
                     Course Content
                   </h3>
                 </div>
-                <button
-                  onClick={() => setIsCreatingLesson(!isCreatingLesson)}
-                  className="flex items-center space-x-2 px-3 py-1 bg-indigo-500 text-white rounded-md hover:bg-indigo-600 transition-colors duration-200"
-                >
-                  <Plus size={16} />
-                  <span>Add Lesson</span>
-                </button>
+                {canManage && (
+                  <button
+                    onClick={() => setIsCreatingLesson(!isCreatingLesson)}
+                    className="flex items-center space-x-2 px-3 py-1 bg-indigo-500 text-white rounded-md hover:bg-indigo-600 transition-colors duration-200"
+                  >
+                    <Plus size={16} />
+                    <span>Add Lesson</span>
+                  </button>
+                )}
               </div>
 
               {isCreatingLesson && (
@@ -472,26 +477,30 @@ const CourseViewModal = ({ course, onClose, onLessonChange }) => {
                                 {lesson.resources?.length || (lesson.file ? 1 : 0)} resource(s)
                               </span>
                             )}
-                            <button
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                startEditing(lesson);
-                              }}
-                              className="p-1 text-blue-400 hover:text-blue-300 transition-colors duration-200"
-                              title="Edit lesson"
-                            >
-                              <Edit2 size={18} />
-                            </button>
-                            <button
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                setLessonToDelete(lesson);
-                              }}
-                              className="p-1 text-red-400 hover:text-red-300 transition-colors duration-200"
-                              title="Delete lesson"
-                            >
-                              <Trash2 size={18} />
-                            </button>
+                            {canManage && (
+                              <>
+                                <button
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    startEditing(lesson);
+                                  }}
+                                  className="p-1 text-blue-400 hover:text-blue-300 transition-colors duration-200"
+                                  title="Edit lesson"
+                                >
+                                  <Edit2 size={18} />
+                                </button>
+                                <button
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    setLessonToDelete(lesson);
+                                  }}
+                                  className="p-1 text-red-400 hover:text-red-300 transition-colors duration-200"
+                                  title="Delete lesson"
+                                >
+                                  <Trash2 size={18} />
+                                </button>
+                              </>
+                            )}
                             {expandedLessonId === lesson.id ? (
                               <ChevronUp size={20} className="text-gray-400" />
                             ) : (
@@ -624,13 +633,15 @@ const CourseViewModal = ({ course, onClose, onLessonChange }) => {
                 <h3 className="text-lg font-medium text-white">Assignments</h3>
               </div>
 
-              <button
-                onClick={() => setIsCreatingAssignment(true)}
-                className="flex items-center space-x-2 px-3 py-1 bg-indigo-500 text-white rounded-md hover:bg-indigo-600 transition-colors duration-200"
-              >
-                <Plus size={16} />
-                <span>Create</span>
-              </button>
+              {canManage && (
+                <button
+                  onClick={() => setIsCreatingAssignment(true)}
+                  className="flex items-center space-x-2 px-3 py-1 bg-indigo-500 text-white rounded-md hover:bg-indigo-600 transition-colors duration-200"
+                >
+                  <Plus size={16} />
+                  <span>Create</span>
+                </button>
+              )}
             </div>
 
             {isLoadingAssignments ? (

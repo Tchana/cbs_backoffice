@@ -2,14 +2,20 @@ import { supabase } from "../lib/supabase";
 
 export const PAYMENT_METHODS = [
   { value: "cash", label: "Cash" },
-  { value: "mobile_money", label: "Mobile money" },
+  { value: "orange_money", label: "Orange Money" },
+  { value: "mtn_momo", label: "MTN Mobile Money" },
   { value: "bank_transfer", label: "Bank transfer" },
   { value: "card", label: "Card" },
   { value: "other", label: "Other" },
 ];
 
+// Older payments were saved as plain "mobile_money".
+export const paymentMethodLabel = (value) =>
+  PAYMENT_METHODS.find((m) => m.value === value)?.label || (value === "mobile_money" ? "Mobile money" : value);
+
 export const PAYMENT_TYPE_LABELS = {
   school_fee: "School fee",
+  registration_fee: "Registration fee",
   student_course_fee: "School fee",
   library_fee: "Library fee",
 };
@@ -268,7 +274,9 @@ export const getFinancePaymentStats = async () => {
     (row) => libraryFee > 0 && Number(row.total_owed || 0) <= 0
   ).length;
 
-  const schoolPayments = allPayments.filter((p) => p.payment_type === "school_fee");
+  const schoolPayments = allPayments.filter((p) =>
+    ["school_fee", "registration_fee"].includes(p.payment_type)
+  );
   const libraryPayments = allPayments.filter((p) => p.payment_type === "library_fee");
 
   const now = new Date();

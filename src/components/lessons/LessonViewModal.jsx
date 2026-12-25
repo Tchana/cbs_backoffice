@@ -2,6 +2,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { BookOpen, FileText, X } from "lucide-react";
 import { createPortal } from "react-dom";
 import { useEffect } from "react";
+import { openFile } from "../../lib/files";
 
 const DetailField = ({ label, value, className = "" }) => (
   <div className={className}>
@@ -37,7 +38,7 @@ const LessonViewModal = ({ lesson, onClose }) => {
   }, []);
 
   const handleFileOpen = () => {
-    if (fileUrl) window.open(fileUrl, "_blank", "noopener,noreferrer");
+    openFile(fileUrl);
   };
 
   return createPortal(
