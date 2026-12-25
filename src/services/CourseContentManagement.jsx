@@ -1,4 +1,5 @@
 import { supabase } from "../lib/supabase";
+import { uploadPrivateFile } from "../lib/files";
 
 export const RESOURCE_TYPES = [
   { value: "video", label: "Video" },
@@ -23,15 +24,8 @@ const inferResourceType = (file) => {
 };
 
 export const uploadLessonResourceFile = async (courseId, file) => {
-  const ext = file.name.includes(".") ? file.name.split(".").pop() : "bin";
-  const path = `${courseId}/${crypto.randomUUID()}.${ext}`;
-  const { error: uploadError } = await supabase.storage
-    .from("lesson-files")
-    .upload(path, file, { upsert: true });
-  if (uploadError) throw new Error(uploadError.message);
-  const { data: urlData } = supabase.storage.from("lesson-files").getPublicUrl(path);
   return {
-    url: urlData.publicUrl,
+    url: await uploadPrivateFile("lesson-files", courseId, file),
     resourceType: inferResourceType(file),
     sourceKind: "upload",
   };

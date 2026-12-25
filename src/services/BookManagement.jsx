@@ -1,4 +1,5 @@
 import { supabase } from "../lib/supabase";
+import { uploadPrivateFile } from "../lib/files";
 
 export const GetBookCategories = async () => {
   const { data, error } = await supabase.rpc("get_enum_values", {
@@ -44,18 +45,11 @@ export const AddBook = async (
     .getPublicUrl(coverPath);
   bookCoverUrl = coverUrlData.publicUrl;
 
-  const fileExt = book.name.split(".").pop();
-  const filePath = `files/${crypto.randomUUID()}.${fileExt}`;
-  const { error: fileError } = await supabase.storage
-    .from("book-files")
-    .upload(filePath, book, { upsert: true });
-  if (fileError) {
-    throw new Error(`Book file upload failed: ${fileError.message}`);
+  try {
+    bookFileUrl = await uploadPrivateFile("book-files", "files", book);
+  } catch (e) {
+    throw new Error(`Book file upload failed: ${e.message}`);
   }
-  const { data: fileUrlData } = supabase.storage
-    .from("book-files")
-    .getPublicUrl(filePath);
-  bookFileUrl = fileUrlData.publicUrl;
 
   const { data, error } = await supabase
     .from("books")
@@ -132,17 +126,7 @@ export const EditBook = async (
   }
 
   if (book && book instanceof File) {
-    const ext = book.name.split(".").pop();
-    const path = `files/${crypto.randomUUID()}.${ext}`;
-    const { error: fileError } = await supabase.storage
-      .from("book-files")
-      .upload(path, book, { upsert: true });
-    if (!fileError) {
-      const { data: urlData } = supabase.storage
-        .from("book-files")
-        .getPublicUrl(path);
-      updates.book_file_url = urlData.publicUrl;
-    }
+    updates.book_file_url = await uploadPrivateFile("book-files", "files", book);
   }
 
   const { data, error } = await supabase

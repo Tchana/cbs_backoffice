@@ -1,10 +1,5 @@
 import { supabase } from "../lib/supabase";
-
-const ensureExt = (file) => {
-  const name = file?.name || "";
-  const ext = name.includes(".") ? name.split(".").pop() : "";
-  return ext || "pdf";
-};
+import { uploadPrivateFile } from "../lib/files";
 
 export const GetAssignmentsByCourse = async (courseId, { includeUnpublished = false } = {}) => {
   // RLS already restricts teachers to their own courses.
@@ -54,23 +49,11 @@ export const CreateAssignment = async ({
 
   // 2) Optional assignment prompt PDF upload
   if (assignmentPdfFile && assignmentPdfFile instanceof File) {
-    const ext = ensureExt(assignmentPdfFile);
-    const filename = `${crypto.randomUUID()}.${ext}`;
-    const storagePath = `${assignmentId}/${filename}`;
-
-    const { error: uploadError } = await supabase.storage
-      .from("assignment-files")
-      .upload(storagePath, assignmentPdfFile, { upsert: true });
-
-    if (uploadError) throw new Error(uploadError.message);
-
-    const { data: urlData } = supabase.storage
-      .from("assignment-files")
-      .getPublicUrl(storagePath);
+    const pdfUrl = await uploadPrivateFile("assignment-files", assignmentId, assignmentPdfFile);
 
     const { error: updateError } = await supabase
       .from("assignments")
-      .update({ pdf_url: urlData.publicUrl })
+      .update({ pdf_url: pdfUrl })
       .eq("id", assignmentId);
 
     if (updateError) throw new Error(updateError.message);
