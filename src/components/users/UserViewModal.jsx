@@ -210,7 +210,7 @@ const UserViewModal = ({ user, onClose, onAccessUpdated }) => {
                 </p>
                 <h2
                   id="user-details-title"
-                  className="mt-1 truncate text-xl font-semibold text-white sm:text-2xl"
+                  className="mt-1 truncate text-xl font-semibold text-strong sm:text-2xl"
                 >
                   {fullName}
                 </h2>
@@ -243,7 +243,7 @@ const UserViewModal = ({ user, onClose, onAccessUpdated }) => {
               </div>
               <button
                 type="button"
-                className="shrink-0 rounded-lg p-2 text-gray-400 transition-colors hover:bg-gray-700 hover:text-white"
+                className="shrink-0 rounded-lg p-2 text-gray-400 transition-colors hover:bg-gray-700 hover:text-strong"
                 onClick={onClose}
                 aria-label="Close"
               >

@@ -141,7 +141,7 @@ const TeacherRegistrationModal = ({
                 </p>
                 <h2
                   id="teacher-modal-title"
-                  className="mt-1 text-xl font-semibold text-white sm:text-2xl"
+                  className="mt-1 text-xl font-semibold text-strong sm:text-2xl"
                 >
                   {title}
                 </h2>
@@ -149,7 +149,7 @@ const TeacherRegistrationModal = ({
               </div>
               <button
                 type="button"
-                className="shrink-0 rounded-full p-2 text-gray-400 transition-colors hover:bg-gray-700 hover:text-white"
+                className="shrink-0 rounded-full p-2 text-gray-400 transition-colors hover:bg-gray-700 hover:text-strong"
                 onClick={onClose}
                 aria-label="Close"
               >

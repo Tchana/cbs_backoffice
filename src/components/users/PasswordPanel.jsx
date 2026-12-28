@@ -36,7 +36,7 @@ const PasswordPanel = ({ userId }) => {
           placeholder="New password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          className="flex-1 rounded-lg bg-gray-700 px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          className="flex-1 rounded-lg bg-gray-700 px-3 py-2 text-strong focus:outline-none focus:ring-2 focus:ring-indigo-500"
         />
         <button
           type="submit"

@@ -8,12 +8,6 @@ body {
     accent-color: theme('colors.indigo.500');
 }
 
-:root {
-    --scrollbar-track: rgba(28, 18, 10, 0.96);
-    --scrollbar-thumb: rgba(94, 74, 54, 0.72);
-    --scrollbar-thumb-hover: rgba(138, 118, 95, 0.82);
-}
-
 /* Firefox */
 * {
     scrollbar-width: thin;

@@ -7,7 +7,7 @@ import {
   ResponsiveContainer,
   Legend,
 } from "recharts";
-import { BROWN, CHART_COLORS } from "../../constants/colors";
+import { CHART_COLORS, themeColor } from "../../constants/colors";
 
 const categoryData = [
   { name: "Electronics", value: 4500 },
@@ -54,10 +54,10 @@ const CategoryDistributionChart = () => {
             </Pie>
             <Tooltip
               contentStyle={{
-                backgroundColor: "rgba(44, 30, 18, 0.92)",
-                borderColor: BROWN[600],
+                backgroundColor: themeColor("gray-800", 0.95),
+                borderColor: themeColor("gray-600"),
               }}
-              itemStyle={{ color: BROWN[200] }}
+              itemStyle={{ color: themeColor("gray-200") }}
             />
             <Legend />
           </PieChart>

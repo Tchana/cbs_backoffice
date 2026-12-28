@@ -38,7 +38,7 @@ export const Modal = ({ title, onClose, wide, children }) =>
       >
         <div className="flex shrink-0 items-center justify-between border-b border-gray-700 px-5 py-3">
           <h2 className="text-lg font-semibold">{title}</h2>
-          <button type="button" onClick={onClose} aria-label="Close" className="text-gray-400 hover:text-white">
+          <button type="button" onClick={onClose} aria-label="Close" className="text-gray-400 hover:text-strong">
             <X size={20} />
           </button>
         </div>

@@ -286,7 +286,7 @@ const CourseViewModal = ({ course, onClose, onLessonChange }) => {
             </button>
           </div>
 
-          <h2 className="text-xl font-semibold text-white mb-6">
+          <h2 className="text-xl font-semibold text-strong mb-6">
             Course Details
           </h2>
 
@@ -294,14 +294,14 @@ const CourseViewModal = ({ course, onClose, onLessonChange }) => {
             {/* Course Title */}
             <div className="flex items-center space-x-3">
               <BookOpen className="w-8 h-8 text-indigo-500" />
-              <h3 className="text-lg font-medium text-white">{course.title}</h3>
+              <h3 className="text-lg font-medium text-strong">{course.title}</h3>
             </div>
 
             {/* Course Details */}
             <div className="grid grid-cols-2 gap-4">
               <div>
                 <label className="text-gray-400 text-sm">Teacher</label>
-                <p className="text-white font-medium">
+                <p className="text-strong font-medium">
                   {course.teacher
                     ? `${course.teacher.firstName ?? ""} ${course.teacher.lastName ?? ""}`.trim() || "—"
                     : "—"}
@@ -319,7 +319,7 @@ const CourseViewModal = ({ course, onClose, onLessonChange }) => {
               </div>
               <div className="col-span-2">
                 <label className="text-gray-400 text-sm">Description</label>
-                <p className="text-white font-medium whitespace-pre-wrap">
+                <p className="text-strong font-medium whitespace-pre-wrap">
                   {course.description}
                 </p>
               </div>
@@ -350,7 +350,7 @@ const CourseViewModal = ({ course, onClose, onLessonChange }) => {
               )}
               <div>
                 <label className="text-gray-400 text-sm">Created At</label>
-                <p className="text-white font-medium">
+                <p className="text-strong font-medium">
                   {course.createdAt
                     ? new Date(course.createdAt).toLocaleDateString()
                     : "N/A"}
@@ -363,7 +363,7 @@ const CourseViewModal = ({ course, onClose, onLessonChange }) => {
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center space-x-2">
                   <GraduationCap className="w-5 h-5 text-indigo-500" />
-                  <h3 className="text-lg font-medium text-white">
+                  <h3 className="text-lg font-medium text-strong">
                     Course Content
                   </h3>
                 </div>
@@ -386,7 +386,7 @@ const CourseViewModal = ({ course, onClose, onLessonChange }) => {
                   <button
                     type="button"
                     onClick={() => setIsCreatingLesson(false)}
-                    className="absolute top-2 right-2 text-gray-400 hover:text-white transition-colors duration-200"
+                    className="absolute top-2 right-2 text-gray-400 hover:text-strong transition-colors duration-200"
                     aria-label="Close form"
                   >
                     <X size={18} />
@@ -399,7 +399,7 @@ const CourseViewModal = ({ course, onClose, onLessonChange }) => {
                       type="text"
                       value={lessonTitle}
                       onChange={(e) => setLessonTitle(e.target.value)}
-                      className="w-full px-3 py-2 bg-gray-600 text-white rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                      className="w-full px-3 py-2 bg-gray-600 text-strong rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500"
                       required
                     />
                   </div>
@@ -410,7 +410,7 @@ const CourseViewModal = ({ course, onClose, onLessonChange }) => {
                     <textarea
                       value={lessonDescription}
                       onChange={(e) => setLessonDescription(e.target.value)}
-                      className="w-full px-3 py-2 bg-gray-600 text-white rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                      className="w-full px-3 py-2 bg-gray-600 text-strong rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500"
                       rows="3"
                       required
                     />
@@ -428,7 +428,7 @@ const CourseViewModal = ({ course, onClose, onLessonChange }) => {
                     <button
                       type="button"
                       onClick={() => setIsCreatingLesson(false)}
-                      className="px-4 py-2 text-gray-300 hover:text-white transition-colors duration-200"
+                      className="px-4 py-2 text-gray-300 hover:text-strong transition-colors duration-200"
                     >
                       Cancel
                     </button>
@@ -463,7 +463,7 @@ const CourseViewModal = ({ course, onClose, onLessonChange }) => {
                               {index + 1}
                             </div>
                             <div>
-                              <p className="text-white font-medium">
+                              <p className="text-strong font-medium">
                                 {lesson.title}
                               </p>
                               <p className="text-gray-400 text-sm">
@@ -568,7 +568,7 @@ const CourseViewModal = ({ course, onClose, onLessonChange }) => {
             </div>
 
             <div className="pt-6 border-t border-gray-700">
-              <h3 className="text-lg font-medium text-white mb-4">Discussion</h3>
+              <h3 className="text-lg font-medium text-strong mb-4">Discussion</h3>
               {isLoadingComments ? (
                 <p className="text-gray-400 text-sm">Loading comments...</p>
               ) : (
@@ -579,7 +579,7 @@ const CourseViewModal = ({ course, onClose, onLessonChange }) => {
                     comments.map((c) => (
                       <div key={c.id} className="bg-gray-700 rounded-lg p-3">
                         <div className="flex items-center justify-between gap-2">
-                          <p className="text-sm text-white font-medium">
+                          <p className="text-sm text-strong font-medium">
                             {c.authorName}
                             {c.authorRole ? (
                               <span className="text-gray-400 font-normal ml-2">
@@ -611,7 +611,7 @@ const CourseViewModal = ({ course, onClose, onLessonChange }) => {
                   value={commentDraft}
                   onChange={(e) => setCommentDraft(e.target.value)}
                   placeholder="Write a comment..."
-                  className="flex-1 px-3 py-2 bg-gray-700 text-white rounded-md text-sm"
+                  className="flex-1 px-3 py-2 bg-gray-700 text-strong rounded-md text-sm"
                   rows={2}
                 />
                 <button
@@ -630,7 +630,7 @@ const CourseViewModal = ({ course, onClose, onLessonChange }) => {
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center space-x-2">
                 <FileText className="w-5 h-5 text-indigo-500" />
-                <h3 className="text-lg font-medium text-white">Assignments</h3>
+                <h3 className="text-lg font-medium text-strong">Assignments</h3>
               </div>
 
               {canManage && (
@@ -658,7 +658,7 @@ const CourseViewModal = ({ course, onClose, onLessonChange }) => {
                     className="bg-gray-700 rounded-lg p-3 flex items-start justify-between gap-3"
                   >
                     <div className="min-w-0 flex-1">
-                      <p className="text-white font-medium truncate">
+                      <p className="text-strong font-medium truncate">
                         {a.title}
                       </p>
                       <p className="text-gray-300 text-sm">
@@ -677,10 +677,10 @@ const CourseViewModal = ({ course, onClose, onLessonChange }) => {
                               [a.id]: e.target.value,
                             }))
                           }
-                          className="px-2 py-1 bg-gray-800 text-white rounded-md text-xs"
+                          className="px-2 py-1 bg-gray-800 text-strong rounded-md text-xs"
                         />
                         <button
-                          className="px-2 py-1 bg-gray-600 text-white rounded-md text-xs hover:bg-gray-500"
+                          className="px-2 py-1 bg-gray-600 text-strong rounded-md text-xs hover:bg-gray-500"
                           onClick={() => handleSaveAssignmentDueDate(a.id)}
                         >
                           Save due date
@@ -695,7 +695,7 @@ const CourseViewModal = ({ course, onClose, onLessonChange }) => {
                         Grade
                       </button>
                       <button
-                        className="px-3 py-2 bg-yellow-600 text-white rounded-md hover:bg-yellow-500 transition-colors duration-200"
+                        className="px-3 py-2 bg-yellow-600 light:bg-yellow-700 text-white rounded-md hover:bg-yellow-500 transition-colors duration-200"
                         onClick={() => handleToggleAssignmentPublished(a)}
                       >
                         {a.published ? "Unpublish" : "Publish"}
@@ -742,7 +742,7 @@ const CourseViewModal = ({ course, onClose, onLessonChange }) => {
                 exit={{ opacity: 0, scale: 0.95 }}
                 className="relative bg-gray-800 rounded-lg p-6 w-full max-w-md shadow-2xl"
               >
-                <h3 className="text-lg font-medium text-white mb-4">
+                <h3 className="text-lg font-medium text-strong mb-4">
                   Delete Lesson
                 </h3>
                 <p className="text-gray-300 mb-6">
@@ -752,7 +752,7 @@ const CourseViewModal = ({ course, onClose, onLessonChange }) => {
                 <div className="flex justify-end space-x-3">
                   <button
                     onClick={() => setLessonToDelete(null)}
-                    className="px-4 py-2 text-gray-300 hover:text-white transition-colors duration-200"
+                    className="px-4 py-2 text-gray-300 hover:text-strong transition-colors duration-200"
                   >
                     Cancel
                   </button>
@@ -778,7 +778,7 @@ const CourseViewModal = ({ course, onClose, onLessonChange }) => {
                 exit={{ opacity: 0, scale: 0.95 }}
                 className="relative bg-gray-800 rounded-lg p-6 w-full max-w-md shadow-2xl"
               >
-                <h3 className="text-lg font-medium text-white mb-4">
+                <h3 className="text-lg font-medium text-strong mb-4">
                   Edit Lesson
                 </h3>
                 <form
@@ -796,7 +796,7 @@ const CourseViewModal = ({ course, onClose, onLessonChange }) => {
                       type="text"
                       value={editTitle}
                       onChange={(e) => setEditTitle(e.target.value)}
-                      className="w-full px-3 py-2 bg-gray-700 text-white rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                      className="w-full px-3 py-2 bg-gray-700 text-strong rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500"
                       required
                     />
                   </div>
@@ -807,7 +807,7 @@ const CourseViewModal = ({ course, onClose, onLessonChange }) => {
                     <textarea
                       value={editDescription}
                       onChange={(e) => setEditDescription(e.target.value)}
-                      className="w-full px-3 py-2 bg-gray-700 text-white rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                      className="w-full px-3 py-2 bg-gray-700 text-strong rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500"
                       rows="3"
                       required
                     />
@@ -828,7 +828,7 @@ const CourseViewModal = ({ course, onClose, onLessonChange }) => {
                     <button
                       type="button"
                       onClick={() => setEditingLesson(null)}
-                      className="px-4 py-2 text-gray-300 hover:text-white transition-colors duration-200"
+                      className="px-4 py-2 text-gray-300 hover:text-strong transition-colors duration-200"
                     >
                       Cancel
                     </button>

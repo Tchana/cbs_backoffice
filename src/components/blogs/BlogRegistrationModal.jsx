@@ -40,7 +40,7 @@ const BlogRegistrationModal = ({
             <X size={24} />
           </button>
 
-          <h2 className="text-2xl font-bold text-white mb-6">
+          <h2 className="text-2xl font-bold text-strong mb-6">
             {editValues.title ? "Edit Blog Post" : "Add New Blog Post"}
           </h2>
 
@@ -54,7 +54,7 @@ const BlogRegistrationModal = ({
                 type="text"
                 value={editValues.title || ""}
                 onChange={(e) => handleInputChange(e, "title")}
-                className="w-full bg-gray-700 text-white rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full bg-gray-700 text-strong rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
                 placeholder="Enter blog title"
               />
             </div>
@@ -67,7 +67,7 @@ const BlogRegistrationModal = ({
                 type="text"
                 value={editValues.author || ""}
                 onChange={(e) => handleInputChange(e, "author")}
-                className="w-full bg-gray-700 text-white rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full bg-gray-700 text-strong rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
                 placeholder="Enter author name"
               />
             </div>
@@ -79,7 +79,7 @@ const BlogRegistrationModal = ({
               <textarea
                 value={editValues.content || ""}
                 onChange={(e) => handleInputChange(e, "content")}
-                className="w-full bg-gray-700 text-white rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 min-h-[200px] resize-y"
+                className="w-full bg-gray-700 text-strong rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 min-h-[200px] resize-y"
                 placeholder="Write your blog content here..."
               />
             </div>
@@ -92,7 +92,7 @@ const BlogRegistrationModal = ({
                 type="file"
                 onChange={(e) => handleInputChange(e, "image")}
                 accept="image/*"
-                className="w-full bg-gray-700 text-white rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full bg-gray-700 text-strong rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
             </div>
           </div>
@@ -101,7 +101,7 @@ const BlogRegistrationModal = ({
           <div className="flex justify-end space-x-4 mt-6">
             <button
               onClick={onClose}
-              className="px-4 py-2 text-gray-300 hover:text-white"
+              className="px-4 py-2 text-gray-300 hover:text-strong"
             >
               Cancel
             </button>

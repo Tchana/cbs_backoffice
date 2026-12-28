@@ -69,11 +69,11 @@ const BookRegistrationModal = ({
         >
           <div className="shrink-0 border-b border-gray-700 px-6 py-4">
             <div className="flex items-center justify-between">
-              <h2 className="text-xl font-semibold text-white">{title}</h2>
+              <h2 className="text-xl font-semibold text-strong">{title}</h2>
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-lg p-2 text-gray-400 hover:bg-gray-700 hover:text-white"
+                className="rounded-lg p-2 text-gray-400 hover:bg-gray-700 hover:text-strong"
                 aria-label="Close"
               >
                 <X size={22} />
@@ -117,7 +117,7 @@ const BookRegistrationModal = ({
                   type="text"
                   value={editValues.title || ""}
                   onChange={(e) => handleInputChange(e, "title")}
-                  className="w-full rounded-lg bg-gray-700 px-4 py-2.5 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/60"
+                  className="w-full rounded-lg bg-gray-700 px-4 py-2.5 text-strong focus:outline-none focus:ring-2 focus:ring-indigo-500/60"
                   placeholder="Enter book title"
                 />
               </div>
@@ -129,7 +129,7 @@ const BookRegistrationModal = ({
                 <select
                   value={editValues.category || ""}
                   onChange={(e) => handleInputChange(e, "category")}
-                  className="w-full rounded-lg bg-gray-700 px-4 py-2.5 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/60"
+                  className="w-full rounded-lg bg-gray-700 px-4 py-2.5 text-strong focus:outline-none focus:ring-2 focus:ring-indigo-500/60"
                 >
                   <option value="">Select a category</option>
                   {categoryOptions.map((category) => (
@@ -151,7 +151,7 @@ const BookRegistrationModal = ({
                   type="text"
                   value={editValues.author || ""}
                   onChange={(e) => handleInputChange(e, "author")}
-                  className="w-full rounded-lg bg-gray-700 px-4 py-2.5 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/60"
+                  className="w-full rounded-lg bg-gray-700 px-4 py-2.5 text-strong focus:outline-none focus:ring-2 focus:ring-indigo-500/60"
                   placeholder="Enter author name"
                 />
               </div>
@@ -163,7 +163,7 @@ const BookRegistrationModal = ({
                 <select
                   value={editValues.language || ""}
                   onChange={(e) => handleInputChange(e, "language")}
-                  className="w-full rounded-lg bg-gray-700 px-4 py-2.5 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/60"
+                  className="w-full rounded-lg bg-gray-700 px-4 py-2.5 text-strong focus:outline-none focus:ring-2 focus:ring-indigo-500/60"
                 >
                   <option value="">Select language</option>
                   <option value="Français">Français</option>
@@ -178,7 +178,7 @@ const BookRegistrationModal = ({
                 <textarea
                   value={editValues.description ?? ""}
                   onChange={(e) => handleInputChange(e, "description")}
-                  className="min-h-[88px] w-full resize-y rounded-lg bg-gray-700 px-4 py-2.5 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/60"
+                  className="min-h-[88px] w-full resize-y rounded-lg bg-gray-700 px-4 py-2.5 text-strong focus:outline-none focus:ring-2 focus:ring-indigo-500/60"
                   placeholder="Optional description"
                   rows={3}
                 />
@@ -191,7 +191,7 @@ const BookRegistrationModal = ({
                 <select
                   value={editValues.accessTier || "public"}
                   onChange={(e) => handleInputChange(e, "accessTier")}
-                  className="w-full rounded-lg bg-gray-700 px-4 py-2.5 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/60"
+                  className="w-full rounded-lg bg-gray-700 px-4 py-2.5 text-strong focus:outline-none focus:ring-2 focus:ring-indigo-500/60"
                 >
                   <option value="public">Public (everyone)</option>
                 </select>
@@ -205,7 +205,7 @@ const BookRegistrationModal = ({
                   type="file"
                   onChange={(e) => handleInputChange(e, "bookCover")}
                   accept="image/*"
-                  className="w-full text-sm text-gray-300 file:mr-3 file:rounded-md file:border-0 file:bg-indigo-600 file:px-3 file:py-2 file:text-sm file:font-medium file:text-white hover:file:bg-indigo-500"
+                  className="w-full text-sm text-gray-300 file:mr-3 file:rounded-md file:border-0 file:bg-indigo-600 file:px-3 file:py-2 file:text-sm file:font-medium file:text-strong hover:file:bg-indigo-500"
                 />
                 {coverSelected && (
                   <p className="mt-1 text-xs text-emerald-400">
@@ -227,7 +227,7 @@ const BookRegistrationModal = ({
                   type="file"
                   onChange={(e) => handleInputChange(e, "book")}
                   accept=".pdf,.doc,.docx"
-                  className="w-full text-sm text-gray-300 file:mr-3 file:rounded-md file:border-0 file:bg-indigo-600 file:px-3 file:py-2 file:text-sm file:font-medium file:text-white hover:file:bg-indigo-500"
+                  className="w-full text-sm text-gray-300 file:mr-3 file:rounded-md file:border-0 file:bg-indigo-600 file:px-3 file:py-2 file:text-sm file:font-medium file:text-strong hover:file:bg-indigo-500"
                 />
                 {bookSelected && (
                   <p className="mt-1 text-xs text-emerald-400">
@@ -249,7 +249,7 @@ const BookRegistrationModal = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-lg px-4 py-2.5 text-sm text-gray-300 hover:text-white"
+                className="rounded-lg px-4 py-2.5 text-sm text-gray-300 hover:text-strong"
               >
                 Cancel
               </button>

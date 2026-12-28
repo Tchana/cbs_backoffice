@@ -10,7 +10,7 @@ import {
   Legend,
   Cell,
 } from "recharts";
-import { BROWN, CHART_COLORS } from "../../constants/colors";
+import { CHART_COLORS, themeColor } from "../../constants/colors";
 
 const COLORS = CHART_COLORS;
 
@@ -36,15 +36,15 @@ const SalesChannelChart = () => {
       <div className="h-80">
         <ResponsiveContainer>
           <BarChart data={SALES_CHANNEL_DATA}>
-            <CartesianGrid strokeDasharray="3 3" stroke={BROWN[600]} />
-            <XAxis dataKey="name" stroke={BROWN[400]} />
-            <YAxis stroke={BROWN[400]} />
+            <CartesianGrid strokeDasharray="3 3" stroke={themeColor("gray-600")} />
+            <XAxis dataKey="name" stroke={themeColor("gray-400")} />
+            <YAxis stroke={themeColor("gray-400")} />
             <Tooltip
               contentStyle={{
-                backgroundColor: "rgba(44, 30, 18, 0.92)",
-                borderColor: BROWN[600],
+                backgroundColor: themeColor("gray-800", 0.95),
+                borderColor: themeColor("gray-600"),
               }}
-              itemStyle={{ color: BROWN[200] }}
+              itemStyle={{ color: themeColor("gray-200") }}
             />
             <Legend />
             <Bar dataKey={"value"} fill={CHART_COLORS[0]}>

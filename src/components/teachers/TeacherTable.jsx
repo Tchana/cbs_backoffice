@@ -279,7 +279,7 @@ const TeacherTable = ({ updateUserStats }) => {
           <input
             type="text"
             placeholder="Search in all fields..."
-            className="bg-gray-700 text-white placeholder-gray-400 rounded-lg pl-10 pr-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="bg-gray-700 text-strong placeholder-gray-400 rounded-lg pl-10 pr-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
             value={searchTerm}
             onChange={handleSearch}
           />
@@ -415,9 +415,9 @@ const TeacherTable = ({ updateUserStats }) => {
           disabled={currentPage === 1}
           className={`px-4 py-2 rounded-lg ${
             currentPage === 1
-              ? "bg-gray-600 cursor-not-allowed"
-              : "bg-blue-700 hover:bg-blue-600"
-          } text-white`}
+              ? "bg-gray-600 text-strong cursor-not-allowed"
+              : "bg-blue-700 hover:bg-blue-600 text-white"
+          }`}
         >
           Previous
         </button>
@@ -429,9 +429,9 @@ const TeacherTable = ({ updateUserStats }) => {
           disabled={currentPage === totalPages}
           className={`px-4 py-2 rounded-lg ${
             currentPage === totalPages
-              ? "bg-gray-600 cursor-not-allowed"
-              : "bg-blue-700 hover:bg-blue-600"
-          } text-white`}
+              ? "bg-gray-600 text-strong cursor-not-allowed"
+              : "bg-blue-700 hover:bg-blue-600 text-white"
+          }`}
         >
           Next
         </button>
@@ -444,7 +444,7 @@ const TeacherTable = ({ updateUserStats }) => {
           type="number"
           value={pageInput}
           onChange={handlePageInputChange}
-          className="w-16 text-center bg-gray-700 text-white rounded-md p-1 outline-none"
+          className="w-16 text-center bg-gray-700 text-strong rounded-md p-1 outline-none"
           min="1"
           max={totalPages}
         />

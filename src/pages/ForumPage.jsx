@@ -153,7 +153,7 @@ const ForumPage = () => {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
           <section className="bg-gray-800/80 border border-gray-700 rounded-lg p-3 lg:col-span-1">
             <div className="flex items-center justify-between mb-3">
-              <h2 className="text-white font-semibold">Rooms</h2>
+              <h2 className="text-strong font-semibold">Rooms</h2>
               <div className="flex gap-2">
                 {isAdmin() && (
                   <button
@@ -178,13 +178,13 @@ const ForumPage = () => {
                   placeholder="Room name"
                   value={newRoom.name}
                   onChange={(e) => setNewRoom({ ...newRoom, name: e.target.value })}
-                  className="w-full px-3 py-2 bg-gray-700 text-white rounded-md border border-gray-600"
+                  className="w-full px-3 py-2 bg-gray-700 text-strong rounded-md border border-gray-600"
                 />
                 <input
                   placeholder="Description (optional)"
                   value={newRoom.description}
                   onChange={(e) => setNewRoom({ ...newRoom, description: e.target.value })}
-                  className="w-full px-3 py-2 bg-gray-700 text-white rounded-md border border-gray-600"
+                  className="w-full px-3 py-2 bg-gray-700 text-strong rounded-md border border-gray-600"
                 />
                 {roomError && <p className="text-sm text-red-400">{roomError}</p>}
                 <button type="submit" className="px-3 py-1 text-sm bg-indigo-600 text-white rounded-md hover:bg-indigo-500">
@@ -202,7 +202,7 @@ const ForumPage = () => {
                     onClick={() => setSelectedRoomId(room.id)}
                     className={`w-full text-left rounded-md px-3 py-2 border ${
                       selectedRoomId === room.id
-                        ? "bg-indigo-700/40 border-indigo-500 text-white"
+                        ? "bg-indigo-700/40 border-indigo-500 text-strong"
                         : "bg-gray-700 border-gray-600 text-gray-200 hover:bg-gray-600"
                     }`}
                   >
@@ -218,7 +218,7 @@ const ForumPage = () => {
 
           <section className="bg-gray-800/80 border border-gray-700 rounded-lg p-3 lg:col-span-2 flex flex-col min-h-[520px]">
             <div className="pb-3 border-b border-gray-700">
-              <h2 className="text-white font-semibold">
+              <h2 className="text-strong font-semibold">
                 {selectedRoom?.name || "Select a room"}
               </h2>
               {selectedRoom?.description ? (
@@ -286,7 +286,7 @@ const ForumPage = () => {
                   }
                   rows={2}
                   disabled={!selectedRoomId || sending}
-                  className="flex-1 px-3 py-2 bg-gray-700 text-white rounded-md border border-gray-600 disabled:opacity-60"
+                  className="flex-1 px-3 py-2 bg-gray-700 text-strong rounded-md border border-gray-600 disabled:opacity-60"
                 />
                 <button
                   onClick={handleSend}

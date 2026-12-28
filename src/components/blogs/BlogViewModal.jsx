@@ -50,7 +50,7 @@ const BlogViewModal = ({ blog, onClose, onEdit, onDelete, canEdit = true }) => {
 
           {/* Blog Header */}
           <div className="mb-6">
-            <h2 className="text-3xl font-bold text-white mb-4">{blog.title}</h2>
+            <h2 className="text-3xl font-bold text-strong mb-4">{blog.title}</h2>
             
             {/* Meta Information */}
             <div className="flex items-center space-x-6 text-gray-400 mb-4">

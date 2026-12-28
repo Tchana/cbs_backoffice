@@ -98,7 +98,7 @@ const UserRegistrationModal = ({
             <X size={24} />
           </button>
 
-          <h2 className="text-xl font-semibold text-white mb-6">{title}</h2>
+          <h2 className="text-xl font-semibold text-strong mb-6">{title}</h2>
 
           <div className="space-y-4">
             {/* Profile Picture Upload */}
@@ -169,7 +169,7 @@ const UserRegistrationModal = ({
                   id="firstName"
                   value={editValues.firstName}
                   onChange={(e) => handleInputChange(e, "firstName")}
-                  className="w-full bg-gray-700 text-white rounded-lg px-3 py-2 mt-1 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full bg-gray-700 text-strong rounded-lg px-3 py-2 mt-1 focus:outline-none focus:ring-2 focus:ring-indigo-500"
                   required
                 />
               </div>
@@ -180,7 +180,7 @@ const UserRegistrationModal = ({
                   id="lastName"
                   value={editValues.lastName}
                   onChange={(e) => handleInputChange(e, "lastName")}
-                  className="w-full bg-gray-700 text-white rounded-lg px-3 py-2 mt-1 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full bg-gray-700 text-strong rounded-lg px-3 py-2 mt-1 focus:outline-none focus:ring-2 focus:ring-indigo-500"
                   required
                 />
               </div>
@@ -191,7 +191,7 @@ const UserRegistrationModal = ({
                   id="email"
                   value={editValues.email}
                   onChange={(e) => handleInputChange(e, "email")}
-                  className="w-full bg-gray-700 text-white rounded-lg px-3 py-2 mt-1 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full bg-gray-700 text-strong rounded-lg px-3 py-2 mt-1 focus:outline-none focus:ring-2 focus:ring-indigo-500"
                   required
                 />
               </div>
@@ -201,7 +201,7 @@ const UserRegistrationModal = ({
                   <EmailLanguageSelect
                     value={editValues.language}
                     onChange={(language) => setEditValues({ ...editValues, language })}
-                    className="w-full bg-gray-700 text-white rounded-lg px-3 py-2 mt-1 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    className="w-full bg-gray-700 text-strong rounded-lg px-3 py-2 mt-1 focus:outline-none focus:ring-2 focus:ring-indigo-500"
                   />
                   <p className="mt-1 text-xs text-gray-400">
                     A password is generated and emailed with the sign-in details.
@@ -213,7 +213,7 @@ const UserRegistrationModal = ({
                 <select
                   value={editValues.role || "student"}
                   onChange={(e) => handleInputChange(e, "role")}
-                  className="w-full bg-gray-700 text-white rounded-lg px-3 py-2 mt-1 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full bg-gray-700 text-strong rounded-lg px-3 py-2 mt-1 focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 >
                   <option value="teacher">teacher</option>
                   <option value="student">student</option>

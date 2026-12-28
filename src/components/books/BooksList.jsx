@@ -331,7 +331,7 @@ const BookList = ({ updateBookStats }) => {
             <input
               type="text"
               placeholder="Search title, author, category…"
-              className="w-full rounded-lg bg-gray-700 py-2 pl-10 pr-4 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/60"
+              className="w-full rounded-lg bg-gray-700 py-2 pl-10 pr-4 text-strong placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/60"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
             />
@@ -430,7 +430,7 @@ const BookList = ({ updateBookStats }) => {
                   type="button"
                   onClick={() => setBookToDelete(null)}
                   disabled={isDeleting}
-                  className="rounded-lg px-4 py-2 text-sm text-gray-300 hover:text-white disabled:opacity-50"
+                  className="rounded-lg px-4 py-2 text-sm text-gray-300 hover:text-strong disabled:opacity-50"
                 >
                   Cancel
                 </button>
@@ -484,7 +484,7 @@ const BookList = ({ updateBookStats }) => {
                       <BookCover src={book.bookCover} title={book.title} />
                     </div>
                     <div className="flex flex-1 flex-col p-3 pt-3">
-                      <h3 className="line-clamp-2 text-sm font-semibold leading-snug text-white group-hover:text-indigo-100">
+                      <h3 className="line-clamp-2 text-sm font-semibold leading-snug text-strong group-hover:text-indigo-100">
                         {book.title}
                       </h3>
                       <p className="mt-1 truncate text-xs text-gray-400">
@@ -519,7 +519,7 @@ const BookList = ({ updateBookStats }) => {
                     <button
                       type="button"
                       onClick={() => setViewingBook(book)}
-                      className="rounded-lg p-1.5 text-gray-400 transition-colors hover:bg-gray-800 hover:text-white"
+                      className="rounded-lg p-1.5 text-gray-400 transition-colors hover:bg-gray-800 hover:text-strong"
                       title="View details"
                     >
                       <Eye size={16} />

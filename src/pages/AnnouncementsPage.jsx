@@ -120,13 +120,13 @@ const AnnouncementsPage = () => {
 
       <main className="max-w-7xl mx-auto py-6 px-4 lg:px-8 space-y-6">
         <section className="bg-gray-800/80 border border-gray-700 rounded-lg p-4">
-          <h2 className="text-white font-semibold mb-3">Create announcement</h2>
+          <h2 className="text-strong font-semibold mb-3">Create announcement</h2>
           <form onSubmit={handleCreate} className="space-y-3">
             <input
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="Title"
-              className="w-full px-3 py-2 bg-gray-700 text-white rounded-md"
+              className="w-full px-3 py-2 bg-gray-700 text-strong rounded-md"
               required
             />
             <textarea
@@ -134,14 +134,14 @@ const AnnouncementsPage = () => {
               onChange={(e) => setBody(e.target.value)}
               placeholder="Announcement message"
               rows={4}
-              className="w-full px-3 py-2 bg-gray-700 text-white rounded-md"
+              className="w-full px-3 py-2 bg-gray-700 text-strong rounded-md"
               required
             />
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3 items-center">
               <select
                 value={courseId}
                 onChange={(e) => setCourseId(e.target.value)}
-                className="px-3 py-2 bg-gray-700 text-white rounded-md"
+                className="px-3 py-2 bg-gray-700 text-strong rounded-md"
               >
                 <option value="">{isAdmin() ? "Global (all students)" : "Choose one of your courses"}</option>
                 {manageableCourses.map((c) => (
@@ -161,7 +161,7 @@ const AnnouncementsPage = () => {
               <select
                 value={visibleForDays}
                 onChange={(e) => setVisibleForDays(Number(e.target.value))}
-                className="px-3 py-2 bg-gray-700 text-white rounded-md"
+                className="px-3 py-2 bg-gray-700 text-strong rounded-md"
               >
                 <option value={1}>Visible for 1 day</option>
                 <option value={3}>Visible for 3 days</option>
@@ -181,7 +181,7 @@ const AnnouncementsPage = () => {
         </section>
 
         <section className="bg-gray-800/80 border border-gray-700 rounded-lg p-4">
-          <h2 className="text-white font-semibold mb-3">Recent announcements</h2>
+          <h2 className="text-strong font-semibold mb-3">Recent announcements</h2>
           <div className="space-y-3">
             {items.length === 0 ? (
               <p className="text-gray-400">No announcements yet.</p>
@@ -192,7 +192,7 @@ const AnnouncementsPage = () => {
                   className="bg-gray-700 rounded-lg p-3 flex items-start justify-between gap-3"
                 >
                   <div className="min-w-0">
-                    <p className="text-white font-medium">{a.title}</p>
+                    <p className="text-strong font-medium">{a.title}</p>
                     <p className="text-gray-300 text-sm mt-1 whitespace-pre-wrap">
                       {a.body}
                     </p>
@@ -208,7 +208,7 @@ const AnnouncementsPage = () => {
                       value={a.visible_for_days || 7}
                       onChange={(e) => updateVisibleWindow(a, e.target.value)}
                       disabled={!canEditAnnouncement(a)}
-                      className="disabled:opacity-50 px-3 py-1 text-xs bg-gray-600 text-white rounded-md"
+                      className="disabled:opacity-50 px-3 py-1 text-xs bg-gray-600 text-strong rounded-md"
                     >
                       <option value={1}>1 day</option>
                       <option value={3}>3 days</option>
@@ -219,7 +219,7 @@ const AnnouncementsPage = () => {
                     <button
                       onClick={() => togglePublished(a)}
                       disabled={!canEditAnnouncement(a)}
-                      className="disabled:opacity-50 disabled:cursor-not-allowed px-3 py-1 text-xs bg-yellow-600 text-white rounded-md hover:bg-yellow-500"
+                      className="disabled:opacity-50 disabled:cursor-not-allowed px-3 py-1 text-xs bg-yellow-600 light:bg-yellow-700 text-white rounded-md hover:bg-yellow-500"
                     >
                       {a.published ? "Unpublish" : "Publish"}
                     </button>

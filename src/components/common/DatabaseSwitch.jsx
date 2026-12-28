@@ -49,7 +49,7 @@ const DatabaseSwitch = () => {
   return (
     <div className="fixed bottom-3 right-3 z-[100000] flex flex-col items-end gap-1 text-xs">
       {usingLocalDb && (
-        <p className="rounded bg-amber-400 px-2 py-1 font-semibold text-gray-900">
+        <p className="rounded bg-[#FBBF24] px-2 py-1 font-semibold text-black">
           LOCAL DATABASE: changes here are not sent online
         </p>
       )}

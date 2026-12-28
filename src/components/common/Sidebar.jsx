@@ -25,6 +25,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { isAdmin } from "../../lib/auth";
 import { GOLD } from "../../constants/colors";
+import { getTheme, setTheme } from "../../theme";
 
 const ADMIN_SIDEBAR_ITEMS = [
   { name: "Overview", icon: BarChart2, color: GOLD[400], href: "/overview" },
@@ -89,7 +90,9 @@ const Sidebar = () => {
   }, [isSidebarOpen]);
 
   const handleLogout = () => {
+    const theme = getTheme();
     localStorage.clear();
+    setTheme(theme);
     window.location.reload();
   };
 
@@ -111,7 +114,7 @@ const Sidebar = () => {
       }`}
       animate={{ width: isSidebarOpen ? 256 : 80 }}
     >
-      <div className="h-screen bg-primary-500 bg-opacity-50 backdrop-blur-md p-4 flex flex-col border-r border-primary-900 overflow-hidden">
+      <div className="theme-dark text-gray-100 h-screen bg-primary-500 bg-opacity-50 light:bg-opacity-100 backdrop-blur-md p-4 flex flex-col border-r border-primary-900 overflow-hidden">
         <motion.button
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.9 }}

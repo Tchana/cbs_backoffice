@@ -139,7 +139,7 @@ const CourseRegistrationModal = ({
               <input
                 type="text"
                 placeholder="Enter a descriptive title for your course"
-                className="w-full px-4 py-3 bg-gray-700 text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 placeholder-gray-400"
+                className="w-full px-4 py-3 bg-gray-700 text-strong rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 placeholder-gray-400"
                 value={editValues.title ?? ""}
                 onChange={(e) => handleInputChange(e, "title")}
                 required
@@ -222,7 +222,7 @@ const CourseRegistrationModal = ({
               </label>
               <textarea
                 placeholder="Describe what students will learn in this course..."
-                className="w-full px-4 py-3 bg-gray-700 text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 min-h-[200px] placeholder-gray-400"
+                className="w-full px-4 py-3 bg-gray-700 text-strong rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 min-h-[200px] placeholder-gray-400"
                 value={editValues.description ?? ""}
                 onChange={(e) => handleInputChange(e, "description")}
                 required
@@ -274,7 +274,7 @@ const CourseRegistrationModal = ({
                   className="rounded-lg border border-gray-600 bg-gray-700/50 p-4 space-y-3"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-sm font-medium text-white">
+                    <span className="text-sm font-medium text-strong">
                       Lesson {index + 1}
                     </span>
                     <button
@@ -290,7 +290,7 @@ const CourseRegistrationModal = ({
                   <input
                     type="text"
                     placeholder="Lesson title"
-                    className="w-full px-3 py-2 bg-gray-600 text-white rounded-md"
+                    className="w-full px-3 py-2 bg-gray-600 text-strong rounded-md"
                     value={lesson.title}
                     onChange={(e) =>
                       updateLessons(
@@ -302,7 +302,7 @@ const CourseRegistrationModal = ({
                   />
                   <textarea
                     placeholder="Lesson description (optional)"
-                    className="w-full px-3 py-2 bg-gray-600 text-white rounded-md"
+                    className="w-full px-3 py-2 bg-gray-600 text-strong rounded-md"
                     rows={2}
                     value={lesson.description ?? ""}
                     onChange={(e) =>
@@ -349,7 +349,7 @@ const CourseRegistrationModal = ({
               <input
                 type="text"
                 placeholder="Type to search..."
-                className="w-full px-4 py-3 bg-gray-700 text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full px-4 py-3 bg-gray-700 text-strong rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 value={teacherSearch}
                 onChange={(e) => setTeacherSearch(e.target.value)}
               />
@@ -425,13 +425,13 @@ const CourseRegistrationModal = ({
           <div className="sticky top-0 z-10 bg-gray-800 border-b border-gray-700 px-6 py-4">
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="text-xl font-semibold text-white">{title}</h2>
+                <h2 className="text-xl font-semibold text-strong">{title}</h2>
                 <p className="text-sm text-gray-400 mt-1">
                   Step {activeStep} of {steps.length}
                 </p>
               </div>
               <button
-                className="text-gray-400 hover:text-white p-2 rounded-full hover:bg-gray-700"
+                className="text-gray-400 hover:text-strong p-2 rounded-full hover:bg-gray-700"
                 onClick={onClose}
                 aria-label="Close modal"
               >
@@ -476,7 +476,7 @@ const CourseRegistrationModal = ({
                   <button
                     type="button"
                     onClick={() => setActiveStep(activeStep - 1)}
-                    className="px-6 py-2 text-gray-300 hover:text-white"
+                    className="px-6 py-2 text-gray-300 hover:text-strong"
                   >
                     Back
                   </button>
@@ -505,7 +505,7 @@ const CourseRegistrationModal = ({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="px-6 py-2 text-gray-300 hover:text-white"
+                  className="px-6 py-2 text-gray-300 hover:text-strong"
                 >
                   Cancel
                 </button>

@@ -45,7 +45,7 @@ const StudentViewModal = ({ user, onClose }) => {
             </button>
           </div>
 
-          <h2 className="text-xl font-semibold text-white mb-6">
+          <h2 className="text-xl font-semibold text-strong mb-6">
             Student Details
           </h2>
 
@@ -63,19 +63,19 @@ const StudentViewModal = ({ user, onClose }) => {
             <div className="grid grid-cols-2 gap-4">
               <div>
                 <label className="text-gray-400 text-sm">First Name</label>
-                <p className="text-white font-medium">{user.firstName}</p>
+                <p className="text-strong font-medium">{user.firstName}</p>
               </div>
               <div>
                 <label className="text-gray-400 text-sm">Last Name</label>
-                <p className="text-white font-medium">{user.lastName}</p>
+                <p className="text-strong font-medium">{user.lastName}</p>
               </div>
               <div className="col-span-2">
                 <label className="text-gray-400 text-sm">Email</label>
-                <p className="text-white font-medium">{user.email}</p>
+                <p className="text-strong font-medium">{user.email}</p>
               </div>
               <div>
                 <label className="text-gray-400 text-sm">Role</label>
-                <p className="text-white font-medium capitalize">{user.role}</p>
+                <p className="text-strong font-medium capitalize">{user.role}</p>
               </div>
               <div>
                 <label className="text-gray-400 text-sm">Status</label>
@@ -85,7 +85,7 @@ const StudentViewModal = ({ user, onClose }) => {
 
             {/* Additional Information */}
             <div className="pt-6 border-t border-gray-700">
-              <h3 className="text-lg font-medium text-white mb-4">Activity</h3>
+              <h3 className="text-lg font-medium text-strong mb-4">Activity</h3>
               <div className="space-y-2">
                 <p className="text-gray-400 text-sm">
                   Member since: {new Date(user.createdAt).toLocaleDateString()}

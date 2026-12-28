@@ -8,7 +8,7 @@ import {
   ResponsiveContainer,
 } from "recharts";
 import { motion } from "framer-motion";
-import { BROWN, CHART_COLORS } from "../../constants/colors";
+import { CHART_COLORS, themeColor } from "../../constants/colors";
 
 const salesData = [
   { name: "Jul", sales: 4200 },
@@ -38,15 +38,15 @@ const SalesOverviewChart = () => {
       <div className="h-80">
         <ResponsiveContainer width={"100%"} height={"100%"}>
           <LineChart data={salesData}>
-            <CartesianGrid strokeDasharray="3 3" stroke={BROWN[600]} />
-            <XAxis dataKey={"name"} stroke={BROWN[400]} />
-            <YAxis stroke={BROWN[400]} />
+            <CartesianGrid strokeDasharray="3 3" stroke={themeColor("gray-600")} />
+            <XAxis dataKey={"name"} stroke={themeColor("gray-400")} />
+            <YAxis stroke={themeColor("gray-400")} />
             <Tooltip
               contentStyle={{
-                backgroundColor: "rgba(44, 30, 18, 0.92)",
-                borderColor: BROWN[600],
+                backgroundColor: themeColor("gray-800", 0.95),
+                borderColor: themeColor("gray-600"),
               }}
-              itemStyle={{ color: BROWN[200] }}
+              itemStyle={{ color: themeColor("gray-200") }}
             />
             <Line
               type="monotone"

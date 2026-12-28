@@ -170,7 +170,7 @@ const BlogsList = () => {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.4 }}
       >
-        <div className="text-white text-xl">Loading blogs...</div>
+        <div className="text-strong text-xl">Loading blogs...</div>
       </motion.div>
     );
   }
@@ -205,7 +205,7 @@ const BlogsList = () => {
             <input
               type="text"
               placeholder="Search blogs..."
-              className="bg-gray-700 text-white placeholder-gray-400 rounded-lg pl-10 pr-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="bg-gray-700 text-strong placeholder-gray-400 rounded-lg pl-10 pr-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
               value={searchTerm}
               onChange={handleSearch}
             />
@@ -288,7 +288,7 @@ const BlogsList = () => {
 
                 {/* Blog Content */}
                 <div className="p-6">
-                  <h3 className="text-xl font-semibold text-white mb-2 line-clamp-2">
+                  <h3 className="text-xl font-semibold text-strong mb-2 line-clamp-2">
                     {blog.title}
                   </h3>
                   

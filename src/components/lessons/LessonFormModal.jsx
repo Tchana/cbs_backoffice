@@ -64,7 +64,7 @@ const LessonFormModal = ({
               <div className="min-w-0 flex-1">
                 <h2
                   id="lesson-form-title"
-                  className="text-xl font-semibold text-white"
+                  className="text-xl font-semibold text-strong"
                 >
                   {title}
                 </h2>
@@ -76,7 +76,7 @@ const LessonFormModal = ({
               </div>
               <button
                 type="button"
-                className="shrink-0 rounded-lg p-2 text-gray-400 transition-colors hover:bg-gray-700 hover:text-white"
+                className="shrink-0 rounded-lg p-2 text-gray-400 transition-colors hover:bg-gray-700 hover:text-strong"
                 onClick={onClose}
                 aria-label="Close"
               >
@@ -161,7 +161,7 @@ const LessonFormModal = ({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="rounded-lg border border-gray-600 px-4 py-2.5 text-sm font-medium text-gray-300 transition-colors hover:bg-gray-700 hover:text-white"
+                  className="rounded-lg border border-gray-600 px-4 py-2.5 text-sm font-medium text-gray-300 transition-colors hover:bg-gray-700 hover:text-strong"
                 >
                   Cancel
                 </button>

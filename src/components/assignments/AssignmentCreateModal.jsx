@@ -139,7 +139,7 @@ const AssignmentCreateModal = ({ course, onClose, onCreated }) => {
           transition={{ duration: 0.2 }}
         >
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-xl font-semibold text-white">
+            <h2 className="text-xl font-semibold text-strong">
               Create Assignment
             </h2>
             <button
@@ -160,7 +160,7 @@ const AssignmentCreateModal = ({ course, onClose, onCreated }) => {
                   Title
                 </label>
                 <input
-                  className="w-full px-3 py-2 bg-gray-700 text-white rounded-md"
+                  className="w-full px-3 py-2 bg-gray-700 text-strong rounded-md"
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   required
@@ -172,7 +172,7 @@ const AssignmentCreateModal = ({ course, onClose, onCreated }) => {
                   Description (optional)
                 </label>
                 <textarea
-                  className="w-full px-3 py-2 bg-gray-700 text-white rounded-md"
+                  className="w-full px-3 py-2 bg-gray-700 text-strong rounded-md"
                   rows={3}
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
@@ -184,7 +184,7 @@ const AssignmentCreateModal = ({ course, onClose, onCreated }) => {
                 </label>
                 <input
                   type="datetime-local"
-                  className="w-full px-3 py-2 bg-gray-700 text-white rounded-md"
+                  className="w-full px-3 py-2 bg-gray-700 text-strong rounded-md"
                   value={dueDate}
                   onChange={(e) => setDueDate(e.target.value)}
                 />
@@ -224,7 +224,7 @@ const AssignmentCreateModal = ({ course, onClose, onCreated }) => {
 
             <div className="pt-4 border-t border-gray-600">
               <div className="flex items-center justify-between mb-3">
-                <h3 className="text-lg font-semibold text-white">Questions</h3>
+                <h3 className="text-lg font-semibold text-strong">Questions</h3>
                 <div className="flex items-center gap-2 flex-wrap">
                   <button
                     type="button"
@@ -266,7 +266,7 @@ const AssignmentCreateModal = ({ course, onClose, onCreated }) => {
                     className="bg-gray-700 rounded-lg p-4 space-y-3"
                   >
                     <div className="flex items-start justify-between gap-4">
-                      <div className="text-white font-medium">
+                      <div className="text-strong font-medium">
                         Question {qIdx + 1} — {questionTypeLabel(q.type)}
                       </div>
                       <button
@@ -291,7 +291,7 @@ const AssignmentCreateModal = ({ course, onClose, onCreated }) => {
                         Prompt
                       </label>
                       <input
-                        className="w-full px-3 py-2 bg-gray-600 text-white rounded-md"
+                        className="w-full px-3 py-2 bg-gray-600 text-strong rounded-md"
                         value={q.prompt}
                         onChange={(e) => {
                           const v = e.target.value;
@@ -314,7 +314,7 @@ const AssignmentCreateModal = ({ course, onClose, onCreated }) => {
                           type="number"
                           min={0}
                           step={0.5}
-                          className="w-full px-3 py-2 bg-gray-600 text-white rounded-md"
+                          className="w-full px-3 py-2 bg-gray-600 text-strong rounded-md"
                           value={q.points}
                           onChange={(e) => {
                             const v = Number(e.target.value);
@@ -382,7 +382,7 @@ const AssignmentCreateModal = ({ course, onClose, onCreated }) => {
                                 )}
                               </button>
                               <input
-                                className="flex-1 px-3 py-2 bg-gray-600 text-white rounded-md"
+                                className="flex-1 px-3 py-2 bg-gray-600 text-strong rounded-md"
                                 value={o.optionText}
                                 onChange={(e) => {
                                   const v = e.target.value;
@@ -416,7 +416,7 @@ const AssignmentCreateModal = ({ course, onClose, onCreated }) => {
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2 text-gray-300 hover:text-white transition-colors"
+                className="px-4 py-2 text-gray-300 hover:text-strong transition-colors"
               >
                 Cancel
               </button>

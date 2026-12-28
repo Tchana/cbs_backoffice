@@ -7,7 +7,13 @@
   <link rel="apple-touch-icon" href="/cbs-icon.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CBS Administration</title>
-</head>
+    <script>
+      // Before the page draws, so a light-mode user never sees it dark first.
+      try {
+        if (localStorage.getItem("cbs-theme") === "light") document.documentElement.dataset.theme = "light";
+      } catch (e) {}
+    </script>
+  </head>
 
 <body>
   <div id="root"></div>

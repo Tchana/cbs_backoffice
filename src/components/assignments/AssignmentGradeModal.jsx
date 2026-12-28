@@ -114,7 +114,7 @@ const AssignmentGradeModal = ({ assignment, onClose, onSaved }) => {
           exit={{ opacity: 0, scale: 0.98, y: 20 }}
         >
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-xl font-semibold text-white">
+            <h2 className="text-xl font-semibold text-strong">
               Grade submissions
             </h2>
             <button
@@ -141,7 +141,7 @@ const AssignmentGradeModal = ({ assignment, onClose, onSaved }) => {
                 >
                   <div className="flex items-center justify-between gap-3">
                     <div>
-                      <p className="text-white font-medium">
+                      <p className="text-strong font-medium">
                         {sub.student
                           ? `${sub.student.first_name || ""} ${sub.student.last_name || ""}`.trim() ||
                             "Student"
@@ -173,7 +173,7 @@ const AssignmentGradeModal = ({ assignment, onClose, onSaved }) => {
                           className="mt-3 bg-gray-800 rounded-md p-3"
                         >
                           <div className="flex items-center justify-between gap-3">
-                            <p className="text-white text-sm font-medium">
+                            <p className="text-strong text-sm font-medium">
                               Open PDF answer
                             </p>
                             {a.student_answer_pdf_url ? (
@@ -199,7 +199,7 @@ const AssignmentGradeModal = ({ assignment, onClose, onSaved }) => {
                               <input
                                 type="number"
                                 step={0.5}
-                                className="w-full px-3 py-2 bg-gray-700 text-white rounded-md"
+                                className="w-full px-3 py-2 bg-gray-700 text-strong rounded-md"
                                 value={
                                   openPdfEdits[a.id]?.teacherPoints ?? ""
                                 }
@@ -224,7 +224,7 @@ const AssignmentGradeModal = ({ assignment, onClose, onSaved }) => {
                                 Feedback
                               </label>
                               <input
-                                className="w-full px-3 py-2 bg-gray-700 text-white rounded-md"
+                                className="w-full px-3 py-2 bg-gray-700 text-strong rounded-md"
                                 value={
                                   openPdfEdits[a.id]?.teacherFeedback ?? ""
                                 }

@@ -43,14 +43,14 @@ const OverviewVideosEditor = ({ videos = [], onChange }) => {
             <input
               type="text"
               placeholder="Title (optional)"
-              className="w-full px-3 py-2 bg-gray-600 text-white rounded-md text-sm"
+              className="w-full px-3 py-2 bg-gray-600 text-strong rounded-md text-sm"
               value={video.title ?? ""}
               onChange={(e) => updateVideo(video.id, { title: e.target.value })}
             />
             <input
               type="url"
               placeholder="Video URL (YouTube, Vimeo, etc.)"
-              className="w-full px-3 py-2 bg-gray-600 text-white rounded-md text-sm"
+              className="w-full px-3 py-2 bg-gray-600 text-strong rounded-md text-sm"
               value={video.url ?? ""}
               onChange={(e) => updateVideo(video.id, { url: e.target.value })}
             />

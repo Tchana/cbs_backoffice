@@ -96,7 +96,7 @@ const StudentRegistrationModal = ({
             <X size={24} />
           </button>
 
-          <h2 className="text-xl font-semibold text-white mb-6">{title}</h2>
+          <h2 className="text-xl font-semibold text-strong mb-6">{title}</h2>
 
           <div className="space-y-4">
             {/* Profile Picture Upload */}
@@ -167,7 +167,7 @@ const StudentRegistrationModal = ({
                   id="firstName"
                   value={editValues.firstName}
                   onChange={(e) => handleInputChange(e, "firstName")}
-                  className="w-full bg-gray-700 text-white rounded-lg px-3 py-2 mt-1 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full bg-gray-700 text-strong rounded-lg px-3 py-2 mt-1 focus:outline-none focus:ring-2 focus:ring-indigo-500"
                   required
                 />
               </div>
@@ -178,7 +178,7 @@ const StudentRegistrationModal = ({
                   id="lastName"
                   value={editValues.lastName}
                   onChange={(e) => handleInputChange(e, "lastName")}
-                  className="w-full bg-gray-700 text-white rounded-lg px-3 py-2 mt-1 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full bg-gray-700 text-strong rounded-lg px-3 py-2 mt-1 focus:outline-none focus:ring-2 focus:ring-indigo-500"
                   required
                 />
               </div>
@@ -189,7 +189,7 @@ const StudentRegistrationModal = ({
                   id="email"
                   value={editValues.email}
                   onChange={(e) => handleInputChange(e, "email")}
-                  className="w-full bg-gray-700 text-white rounded-lg px-3 py-2 mt-1 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full bg-gray-700 text-strong rounded-lg px-3 py-2 mt-1 focus:outline-none focus:ring-2 focus:ring-indigo-500"
                   required
                 />
               </div>
@@ -201,7 +201,7 @@ const StudentRegistrationModal = ({
                     id="password"
                     value={editValues.password}
                     onChange={(e) => handleInputChange(e, "password")}
-                    className="w-full bg-gray-700 text-white rounded-lg px-3 py-2 mt-1 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    className="w-full bg-gray-700 text-strong rounded-lg px-3 py-2 mt-1 focus:outline-none focus:ring-2 focus:ring-indigo-500"
                     required
                   />
                 </div>

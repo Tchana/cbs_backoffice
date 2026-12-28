@@ -82,7 +82,7 @@ const TeacherViewModal = ({ user, onClose }) => {
                   className="h-16 w-16 shrink-0 rounded-full border-2 border-amber-500/70 object-cover sm:h-20 sm:w-20"
                 />
               ) : (
-                <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border-2 border-amber-500/70 bg-amber-600/90 text-xl font-semibold text-white sm:h-20 sm:w-20 sm:text-2xl">
+                <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border-2 border-amber-500/70 bg-amber-600/90 text-xl font-semibold text-strong sm:h-20 sm:w-20 sm:text-2xl">
                   {initials}
                 </div>
               )}
@@ -92,7 +92,7 @@ const TeacherViewModal = ({ user, onClose }) => {
                 </p>
                 <h2
                   id="teacher-details-title"
-                  className="mt-1 truncate text-xl font-semibold text-white sm:text-2xl"
+                  className="mt-1 truncate text-xl font-semibold text-strong sm:text-2xl"
                 >
                   {fullName}
                 </h2>
@@ -120,7 +120,7 @@ const TeacherViewModal = ({ user, onClose }) => {
               </div>
               <button
                 type="button"
-                className="shrink-0 rounded-lg p-2 text-gray-400 transition-colors hover:bg-gray-700 hover:text-white"
+                className="shrink-0 rounded-lg p-2 text-gray-400 transition-colors hover:bg-gray-700 hover:text-strong"
                 onClick={onClose}
                 aria-label="Close"
               >

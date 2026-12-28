@@ -87,7 +87,7 @@ const BookViewModal = ({ book, onClose, onEdit, canEdit = false }) => {
                 </p>
                 <h2
                   id="book-details-title"
-                  className="mt-1 text-xl font-semibold text-white sm:text-2xl break-words"
+                  className="mt-1 text-xl font-semibold text-strong sm:text-2xl break-words"
                 >
                   {book.title || "Untitled book"}
                 </h2>
@@ -125,7 +125,7 @@ const BookViewModal = ({ book, onClose, onEdit, canEdit = false }) => {
               </div>
               <button
                 type="button"
-                className="shrink-0 rounded-lg p-2 text-gray-400 transition-colors hover:bg-gray-700 hover:text-white"
+                className="shrink-0 rounded-lg p-2 text-gray-400 transition-colors hover:bg-gray-700 hover:text-strong"
                 onClick={onClose}
                 aria-label="Close"
               >

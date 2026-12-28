@@ -44,7 +44,7 @@ const LessonResourcesEditor = ({ resources = [], onChange }) => {
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <select
-                className="px-2 py-2 bg-gray-600 text-white rounded-md text-sm"
+                className="px-2 py-2 bg-gray-600 text-strong rounded-md text-sm"
                 value={resource.resourceType || "link"}
                 onChange={(e) =>
                   updateResource(resource.id, { resourceType: e.target.value })
@@ -57,7 +57,7 @@ const LessonResourcesEditor = ({ resources = [], onChange }) => {
                 ))}
               </select>
               <select
-                className="px-2 py-2 bg-gray-600 text-white rounded-md text-sm"
+                className="px-2 py-2 bg-gray-600 text-strong rounded-md text-sm"
                 value={resource.sourceKind || "external"}
                 onChange={(e) =>
                   updateResource(resource.id, {
@@ -74,7 +74,7 @@ const LessonResourcesEditor = ({ resources = [], onChange }) => {
             <input
               type="text"
               placeholder="Title (optional)"
-              className="w-full px-2 py-2 bg-gray-600 text-white rounded-md text-sm"
+              className="w-full px-2 py-2 bg-gray-600 text-strong rounded-md text-sm"
               value={resource.title ?? ""}
               onChange={(e) =>
                 updateResource(resource.id, { title: e.target.value })
@@ -83,7 +83,7 @@ const LessonResourcesEditor = ({ resources = [], onChange }) => {
             {resource.sourceKind === "upload" ? (
               <input
                 type="file"
-                className="w-full text-sm text-gray-300 file:mr-2 file:rounded file:border-0 file:bg-indigo-600 file:px-2 file:py-1 file:text-white"
+                className="w-full text-sm text-gray-300 file:mr-2 file:rounded file:border-0 file:bg-indigo-600 file:px-2 file:py-1 file:text-strong"
                 onChange={(e) => {
                   const file = e.target.files?.[0] || null;
                   updateResource(resource.id, { file, url: "" });
@@ -93,7 +93,7 @@ const LessonResourcesEditor = ({ resources = [], onChange }) => {
               <input
                 type="url"
                 placeholder="https://..."
-                className="w-full px-2 py-2 bg-gray-600 text-white rounded-md text-sm"
+                className="w-full px-2 py-2 bg-gray-600 text-strong rounded-md text-sm"
                 value={resource.url ?? ""}
                 onChange={(e) =>
                   updateResource(resource.id, { url: e.target.value })
@@ -111,7 +111,7 @@ const LessonResourcesEditor = ({ resources = [], onChange }) => {
       <button
         type="button"
         onClick={addResource}
-        className="flex items-center gap-2 px-3 py-1.5 text-sm bg-gray-600 text-white rounded-md hover:bg-gray-500"
+        className="flex items-center gap-2 px-3 py-1.5 text-sm bg-gray-600 text-strong rounded-md hover:bg-gray-500"
       >
         <Plus size={14} />
         Add resource
