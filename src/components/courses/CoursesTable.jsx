@@ -11,6 +11,7 @@ import {
 } from "../../services/CourseManagement";
 import CourseRegistrationModal from "./CourseRegistrationModal";
 import CourseViewModal from "./CourseViewModal";
+import CourseVisibilityModal from "./CourseVisibilityModal";
 
 import { canManageCourse, isAdmin } from "../../lib/auth";
 import { useApiLoader } from "../../contexts/ApiLoaderContext";
@@ -33,6 +34,7 @@ const CoursesTable = ({ updateCourseStats }) => {
   const confirmButtonRef = useRef(null);
   const coursesPerPage = 10;
   const [viewingCourse, setViewingCourse] = useState(null);
+  const [sharingCourse, setSharingCourse] = useState(null);
 
   // Refresh data function
   const refreshData = async () => {
@@ -403,6 +405,14 @@ const CoursesTable = ({ updateCourseStats }) => {
             )}
           </AnimatePresence>
 
+          {sharingCourse && (
+            <CourseVisibilityModal
+              course={sharingCourse}
+              onClose={() => setSharingCourse(null)}
+              onSaved={refreshData}
+            />
+          )}
+
           {/* Table */}
           <div className="overflow-x-auto">
             <table className="min-w-full divide-y divide-gray-700">
@@ -411,6 +421,7 @@ const CoursesTable = ({ updateCourseStats }) => {
                   {[
                     "Title",
                     "Status",
+                    "Who can open it",
                     "Teacher's Name",
                     "N° of Lessons",
                     "Actions",
@@ -433,7 +444,7 @@ const CoursesTable = ({ updateCourseStats }) => {
                     animate={{ opacity: 1 }}
                     transition={{ duration: 0.3 }}
                   >
-                    {["title", "active", "teacher"].map(
+                    {["title", "active", "visibility", "teacher"].map(
                       (field) => (
                         <td key={field} className="px-6 py-4 whitespace-nowrap">
                           {field === "teacher" ? (
@@ -452,6 +463,24 @@ const CoursesTable = ({ updateCourseStats }) => {
                             >
                               {course.active ? "Active" : "Inactive"}
                             </span>
+                          ) : field === "visibility" ? (
+                            <button
+                              type="button"
+                              disabled={!canManageCourse(course)}
+                              onClick={() => setSharingCourse(course)}
+                              title={canManageCourse(course) ? "Choose who sees this course" : "Only its teacher or an admin can change this"}
+                              className={`text-xs px-2 py-1 rounded-full ${
+                                course.visibility === "hidden"
+                                  ? "bg-gray-700 text-gray-300"
+                                  : "bg-green-900 text-green-300"
+                              } ${canManageCourse(course) ? "underline decoration-dotted underline-offset-2" : "cursor-default"}`}
+                            >
+                              {course.visibility === "all"
+                                ? "All students"
+                                : course.visibility === "selected"
+                                  ? `${course.chosenCount} chosen`
+                                  : "Locked"}
+                            </button>
                           ) : (
                             <div className="text-sm font-medium text-gray-100">
                               {course[field]}
@@ -507,8 +536,8 @@ const CoursesTable = ({ updateCourseStats }) => {
                                 aria-label="Toggle course active status"
                                 title={
                                   course.active
-                                    ? "Set inactive (hide from students)"
-                                    : "Set active (show to students)"
+                                    ? "Set inactive (no new student sees it)"
+                                    : "Set active"
                                 }
                               >
                                 {course.active ? "Deactivate" : "Activate"}
