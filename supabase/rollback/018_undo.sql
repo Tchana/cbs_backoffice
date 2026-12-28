@@ -1,7 +1,7 @@
 -- =============================================================================
 -- Emergency undo of 018_course_visibility.sql: students get the access rules
 -- they had before it. Tables and choices made on the admin site are kept, so
--- running 018 again restores the locking. Not a migration: run by hand, only if
+-- running 018 and then 020 again restores the locking. Not a migration: run by hand, only if
 -- needed.
 -- =============================================================================
 
