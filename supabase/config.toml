@@ -396,3 +396,7 @@ verify_jwt = false
 
 [functions.validate-admin-reset]
 verify_jwt = false
+
+# Checks the caller itself, like the two above.
+[functions.r2-files]
+verify_jwt = false
