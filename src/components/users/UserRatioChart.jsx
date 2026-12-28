@@ -8,8 +8,9 @@ import {
   Legend,
 } from "recharts";
 import PropTypes from "prop-types";
+import { BROWN, CHART_COLORS } from "../../constants/colors";
 
-const COLORS = ["#8884d8", "#82ca9d", "#ff7f50"]; // Colors for Teachers, Students, Admins
+const COLORS = CHART_COLORS; // Colors for Teachers, Students, Admins
 
 const UserRatioChart = ({ teachers, students, admins }) => {
   // Create data array for the chart
@@ -39,7 +40,7 @@ const UserRatioChart = ({ teachers, students, admins }) => {
               cx="50%"
               cy="50%"
               outerRadius={100}
-              fill="#8884d8"
+              fill={CHART_COLORS[0]}
               dataKey="value"
               label={({ name, value }) =>
                 `${name} ${
@@ -56,10 +57,10 @@ const UserRatioChart = ({ teachers, students, admins }) => {
             </Pie>
             <Tooltip
               contentStyle={{
-                backgroundColor: "rgba(31, 41, 55, 0.8)",
-                borderColor: "#4B5563",
+                backgroundColor: "rgba(44, 30, 18, 0.92)",
+                borderColor: BROWN[600],
               }}
-              itemStyle={{ color: "#E5E7EB" }}
+              itemStyle={{ color: BROWN[200] }}
             />
             <Legend />
           </PieChart>

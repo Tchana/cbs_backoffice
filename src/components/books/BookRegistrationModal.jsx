@@ -97,7 +97,7 @@ const BookRegistrationModal = ({
                         className="h-full w-full object-cover"
                       />
                     ) : (
-                      <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-amber-500/50">
+                      <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-indigo-500/50">
                         <BookOpen size={28} />
                         <span className="text-[10px] text-gray-500">5:7 ratio</span>
                       </div>
@@ -117,7 +117,7 @@ const BookRegistrationModal = ({
                   type="text"
                   value={editValues.title || ""}
                   onChange={(e) => handleInputChange(e, "title")}
-                  className="w-full rounded-lg bg-gray-700 px-4 py-2.5 text-white focus:outline-none focus:ring-2 focus:ring-amber-500/60"
+                  className="w-full rounded-lg bg-gray-700 px-4 py-2.5 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/60"
                   placeholder="Enter book title"
                 />
               </div>
@@ -129,7 +129,7 @@ const BookRegistrationModal = ({
                 <select
                   value={editValues.category || ""}
                   onChange={(e) => handleInputChange(e, "category")}
-                  className="w-full rounded-lg bg-gray-700 px-4 py-2.5 text-white focus:outline-none focus:ring-2 focus:ring-amber-500/60"
+                  className="w-full rounded-lg bg-gray-700 px-4 py-2.5 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/60"
                 >
                   <option value="">Select a category</option>
                   {categoryOptions.map((category) => (
@@ -151,7 +151,7 @@ const BookRegistrationModal = ({
                   type="text"
                   value={editValues.author || ""}
                   onChange={(e) => handleInputChange(e, "author")}
-                  className="w-full rounded-lg bg-gray-700 px-4 py-2.5 text-white focus:outline-none focus:ring-2 focus:ring-amber-500/60"
+                  className="w-full rounded-lg bg-gray-700 px-4 py-2.5 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/60"
                   placeholder="Enter author name"
                 />
               </div>
@@ -163,7 +163,7 @@ const BookRegistrationModal = ({
                 <select
                   value={editValues.language || ""}
                   onChange={(e) => handleInputChange(e, "language")}
-                  className="w-full rounded-lg bg-gray-700 px-4 py-2.5 text-white focus:outline-none focus:ring-2 focus:ring-amber-500/60"
+                  className="w-full rounded-lg bg-gray-700 px-4 py-2.5 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/60"
                 >
                   <option value="">Select language</option>
                   <option value="Français">Français</option>
@@ -178,7 +178,7 @@ const BookRegistrationModal = ({
                 <textarea
                   value={editValues.description ?? ""}
                   onChange={(e) => handleInputChange(e, "description")}
-                  className="min-h-[88px] w-full resize-y rounded-lg bg-gray-700 px-4 py-2.5 text-white focus:outline-none focus:ring-2 focus:ring-amber-500/60"
+                  className="min-h-[88px] w-full resize-y rounded-lg bg-gray-700 px-4 py-2.5 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/60"
                   placeholder="Optional description"
                   rows={3}
                 />
@@ -191,7 +191,7 @@ const BookRegistrationModal = ({
                 <select
                   value={editValues.accessTier || "public"}
                   onChange={(e) => handleInputChange(e, "accessTier")}
-                  className="w-full rounded-lg bg-gray-700 px-4 py-2.5 text-white focus:outline-none focus:ring-2 focus:ring-amber-500/60"
+                  className="w-full rounded-lg bg-gray-700 px-4 py-2.5 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/60"
                 >
                   <option value="public">Public (everyone)</option>
                 </select>
@@ -205,7 +205,7 @@ const BookRegistrationModal = ({
                   type="file"
                   onChange={(e) => handleInputChange(e, "bookCover")}
                   accept="image/*"
-                  className="w-full text-sm text-gray-300 file:mr-3 file:rounded-md file:border-0 file:bg-amber-600 file:px-3 file:py-2 file:text-sm file:font-medium file:text-white hover:file:bg-amber-500"
+                  className="w-full text-sm text-gray-300 file:mr-3 file:rounded-md file:border-0 file:bg-indigo-600 file:px-3 file:py-2 file:text-sm file:font-medium file:text-white hover:file:bg-indigo-500"
                 />
                 {coverSelected && (
                   <p className="mt-1 text-xs text-emerald-400">
@@ -257,7 +257,7 @@ const BookRegistrationModal = ({
                 type="button"
                 onClick={onRegister}
                 disabled={!isEdit && !canSubmitCreate}
-                className="rounded-lg bg-amber-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-amber-500 disabled:cursor-not-allowed disabled:opacity-50"
+                className="rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {submitLabel}
               </button>

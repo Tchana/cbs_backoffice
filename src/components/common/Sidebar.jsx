@@ -24,42 +24,43 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { isAdmin } from "../../lib/auth";
+import { GOLD } from "../../constants/colors";
 
 const ADMIN_SIDEBAR_ITEMS = [
-  { name: "Overview", icon: BarChart2, color: "#6366f1", href: "/overview" },
-  { name: "Admin", icon: Users, color: "#EC4899", href: "/admin" },
-  { name: "Users", icon: Users, color: "#EC48FC", href: "/users" },
-  { name: "Students & Fees", icon: GraduationCap, color: "#22C55E", href: "/registrar" },
-  { name: "Teachers", icon: Users, color: "#EC8899", href: "/teachers" },
-  { name: "Courses", icon: BookCopyIcon, color: "#8B5CF6", href: "/course" },
-  { name: "Lessons", icon: BookOpenCheck, color: "#8B5CF6", href: "/lessons" },
-  { name: "Books", icon: Book, color: "#F59E0B", href: "/books" },
-  { name: "Blogs", icon: FileText, color: "#10B981", href: "/blogs" },
-  { name: "Announcements", icon: Bell, color: "#F59E0B", href: "/announcements" },
-  { name: "Forum", icon: MessageSquare, color: "#06B6D4", href: "/forum" },
-  { name: "Finance", icon: Wallet, color: "#10B981", href: "/finance" },
+  { name: "Overview", icon: BarChart2, color: GOLD[400], href: "/overview" },
+  { name: "Admin", icon: Users, color: GOLD[400], href: "/admin" },
+  { name: "Users", icon: Users, color: GOLD[400], href: "/users" },
+  { name: "Students & Fees", icon: GraduationCap, color: GOLD[400], href: "/registrar" },
+  { name: "Teachers", icon: Users, color: GOLD[400], href: "/teachers" },
+  { name: "Courses", icon: BookCopyIcon, color: GOLD[400], href: "/course" },
+  { name: "Lessons", icon: BookOpenCheck, color: GOLD[400], href: "/lessons" },
+  { name: "Books", icon: Book, color: GOLD[400], href: "/books" },
+  { name: "Blogs", icon: FileText, color: GOLD[400], href: "/blogs" },
+  { name: "Announcements", icon: Bell, color: GOLD[400], href: "/announcements" },
+  { name: "Forum", icon: MessageSquare, color: GOLD[400], href: "/forum" },
+  { name: "Finance", icon: Wallet, color: GOLD[400], href: "/finance" },
   {
     name: "Account Info",
     icon: UserCircle,
-    color: "#6366f1",
+    color: GOLD[400],
     href: "/account-info",
   },
 ];
 
 const TEACHER_SIDEBAR_ITEMS = [
-  { name: "Users", icon: Users, color: "#EC48FC", href: "/users" },
-  { name: "Attendance", icon: GraduationCap, color: "#22C55E", href: "/registrar" },
-  { name: "Teachers", icon: Users, color: "#EC8899", href: "/teachers" },
-  { name: "Courses", icon: BookCopyIcon, color: "#8B5CF6", href: "/course" },
-  { name: "Lessons", icon: BookOpenCheck, color: "#8B5CF6", href: "/lessons" },
-  { name: "Books", icon: Book, color: "#F59E0B", href: "/books" },
-  { name: "Blogs", icon: FileText, color: "#10B981", href: "/blogs" },
-  { name: "Announcements", icon: Bell, color: "#F59E0B", href: "/announcements" },
-  { name: "Forum", icon: MessageSquare, color: "#06B6D4", href: "/forum" },
+  { name: "Users", icon: Users, color: GOLD[400], href: "/users" },
+  { name: "Attendance", icon: GraduationCap, color: GOLD[400], href: "/registrar" },
+  { name: "Teachers", icon: Users, color: GOLD[400], href: "/teachers" },
+  { name: "Courses", icon: BookCopyIcon, color: GOLD[400], href: "/course" },
+  { name: "Lessons", icon: BookOpenCheck, color: GOLD[400], href: "/lessons" },
+  { name: "Books", icon: Book, color: GOLD[400], href: "/books" },
+  { name: "Blogs", icon: FileText, color: GOLD[400], href: "/blogs" },
+  { name: "Announcements", icon: Bell, color: GOLD[400], href: "/announcements" },
+  { name: "Forum", icon: MessageSquare, color: GOLD[400], href: "/forum" },
   {
     name: "Account Info",
     icon: UserCircle,
-    color: "#6366f1",
+    color: GOLD[400],
     href: "/account-info",
   },
 ];

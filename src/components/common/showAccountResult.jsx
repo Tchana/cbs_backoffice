@@ -1,4 +1,5 @@
 import { Modal, Typography, notification } from "antd";
+import { GOLD } from "../../constants/colors";
 
 /** Says whether the new person received their sign-in details; if not, shows them to the admin once. */
 export function showAccountResult(email, { emailSent, emailError, temporaryPassword }) {
@@ -7,6 +8,7 @@ export function showAccountResult(email, { emailSent, emailError, temporaryPassw
     return;
   }
   Modal.warning({
+    okButtonProps: { style: { background: GOLD[500] } },
     title: "Account created, but no email was sent",
     content: (
       <div>

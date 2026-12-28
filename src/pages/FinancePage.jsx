@@ -19,6 +19,7 @@ import {
   setLibraryFeeAmount as saveLibraryFeeAmount,
   setSchoolFeeAmount as saveSchoolFeeAmount,
 } from "../services/PaymentManagement";
+import { CHART_COLORS } from "../constants/colors";
 
 const SettingCard = ({ icon: Icon, title, children, color }) => (
   <motion.section
@@ -223,7 +224,7 @@ const FinancePage = () => {
           </div>
         ) : (
           <>
-        <SettingCard icon={Wallet} title="Payment Collection" color="#10B981">
+        <SettingCard icon={Wallet} title="Payment Collection" color={CHART_COLORS[3]}>
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <p className="text-sm text-gray-400">Current mode</p>
@@ -251,7 +252,7 @@ const FinancePage = () => {
           </div>
         </SettingCard>
 
-        <SettingCard icon={Shield} title="Student Access Blocking" color="#8B5CF6">
+        <SettingCard icon={Shield} title="Student Access Blocking" color={CHART_COLORS[0]}>
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <p className="text-sm text-gray-400">Current mode</p>
@@ -277,7 +278,7 @@ const FinancePage = () => {
           </div>
         </SettingCard>
 
-        <SettingCard icon={CreditCard} title="Fee Settings" color="#F59E0B">
+        <SettingCard icon={CreditCard} title="Fee Settings" color={CHART_COLORS[1]}>
           <div className="space-y-6">
             <div>
               <label className="block text-sm font-medium text-gray-200">

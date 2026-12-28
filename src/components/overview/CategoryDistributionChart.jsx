@@ -7,6 +7,7 @@ import {
   ResponsiveContainer,
   Legend,
 } from "recharts";
+import { BROWN, CHART_COLORS } from "../../constants/colors";
 
 const categoryData = [
   { name: "Electronics", value: 4500 },
@@ -16,7 +17,7 @@ const categoryData = [
   { name: "Sports & Outdoors", value: 1900 },
 ];
 
-const COLORS = ["#6366F1", "#8B5CF6", "#EC4899", "#10B981", "#F59E0B"];
+const COLORS = CHART_COLORS;
 
 const CategoryDistributionChart = () => {
   return (
@@ -38,7 +39,7 @@ const CategoryDistributionChart = () => {
               cy={"50%"}
               labelLine={false}
               outerRadius={80}
-              fill="#8884d8"
+              fill={CHART_COLORS[0]}
               dataKey="value"
               label={({ name, percent }) =>
                 `${name} ${(percent * 100).toFixed(0)}%`
@@ -53,10 +54,10 @@ const CategoryDistributionChart = () => {
             </Pie>
             <Tooltip
               contentStyle={{
-                backgroundColor: "rgba(31, 41, 55, 0.8)",
-                borderColor: "#4B5563",
+                backgroundColor: "rgba(44, 30, 18, 0.92)",
+                borderColor: BROWN[600],
               }}
-              itemStyle={{ color: "#E5E7EB" }}
+              itemStyle={{ color: BROWN[200] }}
             />
             <Legend />
           </PieChart>

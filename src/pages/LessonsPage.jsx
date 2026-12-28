@@ -7,6 +7,7 @@ import LessonsTable from "../components/lessons/LessonsTable";
 import { GetCourses } from "../services/CourseManagement";
 import LoadingSpinner from "../components/common/LoadingSpinner";
 import { useApiLoader } from "../contexts/ApiLoaderContext";
+import { CHART_COLORS } from "../constants/colors";
 
 const LessonsPage = () => {
   const runWithLoader = useApiLoader().runWithLoader;
@@ -62,7 +63,7 @@ const LessonsPage = () => {
               name="Total Lessons"
               icon={BookOpenText}
               value={LessonsStats.totalLessons.toLocaleString()}
-              color="#6366F1"
+              color={CHART_COLORS[0]}
             />
           )}
         </motion.div>

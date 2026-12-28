@@ -10,8 +10,9 @@ import {
   Legend,
   Cell,
 } from "recharts";
+import { BROWN, CHART_COLORS } from "../../constants/colors";
 
-const COLORS = ["#6366F1", "#8B5CF6", "#EC4899", "#10B981", "#F59E0B"];
+const COLORS = CHART_COLORS;
 
 const SALES_CHANNEL_DATA = [
   { name: "Website", value: 45600 },
@@ -35,18 +36,18 @@ const SalesChannelChart = () => {
       <div className="h-80">
         <ResponsiveContainer>
           <BarChart data={SALES_CHANNEL_DATA}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#4B5563" />
-            <XAxis dataKey="name" stroke="#9CA3AF" />
-            <YAxis stroke="#9CA3AF" />
+            <CartesianGrid strokeDasharray="3 3" stroke={BROWN[600]} />
+            <XAxis dataKey="name" stroke={BROWN[400]} />
+            <YAxis stroke={BROWN[400]} />
             <Tooltip
               contentStyle={{
-                backgroundColor: "rgba(31, 41, 55, 0.8)",
-                borderColor: "#4B5563",
+                backgroundColor: "rgba(44, 30, 18, 0.92)",
+                borderColor: BROWN[600],
               }}
-              itemStyle={{ color: "#E5E7EB" }}
+              itemStyle={{ color: BROWN[200] }}
             />
             <Legend />
-            <Bar dataKey={"value"} fill="#8884d8">
+            <Bar dataKey={"value"} fill={CHART_COLORS[0]}>
               {SALES_CHANNEL_DATA.map((entry, index) => (
                 <Cell
                   key={`cell-${index}`}

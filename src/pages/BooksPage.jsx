@@ -7,6 +7,7 @@ import BookList from "../components/books/BooksList";
 import { GetBooks } from "../services/BookManagement";
 import LoadingSpinner from "../components/common/LoadingSpinner";
 import { useApiLoader } from "../contexts/ApiLoaderContext";
+import { CHART_COLORS } from "../constants/colors";
 
 const BooksPage = () => {
   const runWithLoader = useApiLoader().runWithLoader;
@@ -70,25 +71,25 @@ const BooksPage = () => {
             name="Total Books"
             icon={BookOpen}
             value={bookStats.totalBooks.toLocaleString()}
-            color="#D97706"
+            color={CHART_COLORS[1]}
           />
           <StatCard
             name="Public"
             icon={Globe}
             value={bookStats.publicBooks.toLocaleString()}
-            color="#10B981"
+            color={CHART_COLORS[3]}
           />
           <StatCard
             name="Subscriber only"
             icon={Lock}
             value={bookStats.subscriberBooks.toLocaleString()}
-            color="#F59E0B"
+            color={CHART_COLORS[4]}
           />
           <StatCard
             name="Categories"
             icon={BookOpen}
             value={bookStats.categories.toLocaleString()}
-            color="#6366F1"
+            color={CHART_COLORS[0]}
           />
         </motion.div>
 

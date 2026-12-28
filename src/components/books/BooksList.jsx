@@ -57,7 +57,7 @@ const BookCover = ({ src, title, className = "" }) => (
         loading="lazy"
       />
     ) : (
-      <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-gradient-to-b from-gray-800 to-gray-900 text-amber-500/60">
+      <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-gradient-to-b from-gray-800 to-gray-900 text-indigo-500/60">
         <BookOpen size={28} strokeWidth={1.5} />
         <span className="text-[10px] font-medium uppercase tracking-wider text-gray-500">
           No cover
@@ -331,7 +331,7 @@ const BookList = ({ updateBookStats }) => {
             <input
               type="text"
               placeholder="Search title, author, category…"
-              className="w-full rounded-lg bg-gray-700 py-2 pl-10 pr-4 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-amber-500/60"
+              className="w-full rounded-lg bg-gray-700 py-2 pl-10 pr-4 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/60"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
             />
@@ -340,7 +340,7 @@ const BookList = ({ updateBookStats }) => {
           <select
             value={categoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value)}
-            className="rounded-lg border border-gray-600 bg-gray-700 px-3 py-2 text-sm text-gray-100 focus:border-amber-500/60 focus:outline-none focus:ring-1 focus:ring-amber-500/60 sm:max-w-[180px]"
+            className="rounded-lg border border-gray-600 bg-gray-700 px-3 py-2 text-sm text-gray-100 focus:border-indigo-500/60 focus:outline-none focus:ring-1 focus:ring-indigo-500/60 sm:max-w-[180px]"
           >
             <option value="">All categories</option>
             {categoryOptions.map((cat) => (
@@ -366,7 +366,7 @@ const BookList = ({ updateBookStats }) => {
             <button
               type="button"
               onClick={handleRegistrationClick}
-              className="inline-flex items-center gap-2 rounded-lg bg-amber-600 px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-amber-500"
+              className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-indigo-500"
               title="Add book"
             >
               <Plus size={18} />
@@ -478,13 +478,13 @@ const BookList = ({ updateBookStats }) => {
                   <button
                     type="button"
                     onClick={() => setViewingBook(book)}
-                    className="block w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500/70 rounded-t-xl"
+                    className="block w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/70 rounded-t-xl"
                   >
                     <div className="p-3 pb-0">
                       <BookCover src={book.bookCover} title={book.title} />
                     </div>
                     <div className="flex flex-1 flex-col p-3 pt-3">
-                      <h3 className="line-clamp-2 text-sm font-semibold leading-snug text-white group-hover:text-amber-100">
+                      <h3 className="line-clamp-2 text-sm font-semibold leading-snug text-white group-hover:text-indigo-100">
                         {book.title}
                       </h3>
                       <p className="mt-1 truncate text-xs text-gray-400">

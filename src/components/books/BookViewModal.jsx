@@ -75,14 +75,14 @@ const BookViewModal = ({ book, onClose, onEdit, canEdit = false }) => {
                       className="h-full w-full object-cover"
                     />
                   ) : (
-                    <div className="flex h-full w-full items-center justify-center text-amber-500/70">
+                    <div className="flex h-full w-full items-center justify-center text-indigo-500/70">
                       <BookOpen size={32} />
                     </div>
                   )}
                 </div>
               </div>
               <div className="min-w-0 flex-1 pt-0.5">
-                <p className="text-xs font-medium uppercase tracking-wide text-amber-400">
+                <p className="text-xs font-medium uppercase tracking-wide text-indigo-400">
                   Book details
                 </p>
                 <h2

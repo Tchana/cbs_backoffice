@@ -1,3 +1,5 @@
+import { BROWN, GOLD, LOGO_BROWN } from "./src/constants/colors.js";
+
 /** @type {import('tailwindcss').Config} */
 const themes = {
     content: [
@@ -11,18 +13,12 @@ const themes = {
                 mono: ['Poppins'],
             },
             colors: {
-                primary: {
-                    50: '#E8EDF2',
-                    100: '#D1DBE5',
-                    200: '#A3B7CB',
-                    300: '#7593B1',
-                    400: '#476F97',
-                    500: '#1E2E3D',
-                    600: '#182538',
-                    700: '#121C33',
-                    800: '#0C132E',
-                    900: '#060A29',
-                },
+                // The names the screens already use now mean brand colours.
+                gray: BROWN,
+                indigo: GOLD,
+                blue: GOLD,
+                purple: GOLD,
+                primary: LOGO_BROWN,
                 secondary: {
                     50: '#F5F4F4',
                     100: '#EBE9E9',

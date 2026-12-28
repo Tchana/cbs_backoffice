@@ -44,7 +44,7 @@ const EFFECTIVE_STATE_LABELS = {
 const EFFECTIVE_STATE_STYLES = {
   allowed: "border-green-700 bg-green-900/40 text-green-300",
   allowed_manual: "border-green-700 bg-green-900/40 text-green-300",
-  allowed_override: "border-blue-700 bg-blue-900/40 text-blue-300",
+  allowed_override: "border-sky-700 bg-sky-900/40 text-sky-300",
   blocked: "border-red-700 bg-red-900/40 text-red-300",
   blocked_manual: "border-red-700 bg-red-900/40 text-red-300",
   blocked_fees: "border-amber-700 bg-amber-900/40 text-amber-300",
