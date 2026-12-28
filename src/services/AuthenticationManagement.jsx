@@ -1,6 +1,7 @@
 import { supabase } from "../lib/supabase";
 import { FunctionsHttpError } from "@supabase/supabase-js";
-import { isStaffRole, passwordReset } from "../lib/auth";
+import { showAccountResult } from "../components/common/showAccountResult";
+import { PASSWORD_HINT, isStaffRole, isValidPassword, passwordReset } from "../lib/auth";
 
 export const login = async (email, password) => {
   let data, error;
@@ -58,18 +59,18 @@ export const login = async (email, password) => {
  * Create a new user (auth + profile). Only callable by an admin; use the create-user Edge Function.
  * When a profile is created, the DB trigger creates the profile row from auth user metadata.
  */
-export const createUserAsAdmin = async (
+export const createUserAsAdmin = async ({
   email,
-  password,
-  firstname,
-  lastname,
+  firstName,
+  lastName,
   role,
-  p_image,
+  language,
+  avatar,
   phone,
   vocation,
   testimony,
-  journey
-) => {
+  journey,
+}) => {
   const { data: { session }, error: sessionError } = await supabase.auth.getSession();
   if (sessionError || !session?.access_token) {
     throw new Error("You must be logged in to create users. Please log in again.");
@@ -89,10 +90,10 @@ export const createUserAsAdmin = async (
   const { data, error } = await supabase.functions.invoke("create-user", {
     body: {
       email,
-      password,
-      first_name: firstname,
-      last_name: lastname,
+      first_name: firstName,
+      last_name: lastName,
       role: role || "teacher",
+      language: language || "fr",
       phone: phone || null,
       vocation: vocation || null,
       testimony: testimony || null,
@@ -126,21 +127,28 @@ export const createUserAsAdmin = async (
     throw new Error(data.detail || data.error);
   }
 
+  if (data?.id) showAccountResult(email, data);
+
   const userId = data?.id;
   // The database creates every new account as a student or library user; an admin grants other roles.
   if (userId) {
-    const { error: roleError } = await supabase
+    const wanted = role || "teacher";
+    const { data: saved, error: roleError } = await supabase
       .from("profiles")
-      .update({ role: role || "teacher" })
-      .eq("id", userId);
-    if (roleError) throw new Error(`Account created, but its role was not set: ${roleError.message}`);
+      .update({ role: wanted })
+      .eq("id", userId)
+      .select("role")
+      .maybeSingle();
+    if (roleError || saved?.role !== wanted) {
+      throw new Error(`Account created, but its role was not set: ${roleError?.message ?? "please edit the user"}`);
+    }
   }
-  if (userId && p_image && typeof p_image.name === "string") {
-    const fileExt = p_image.name.split(".").pop();
+  if (userId && avatar && typeof avatar.name === "string") {
+    const fileExt = avatar.name.split(".").pop();
     const fileName = `${userId}/avatar.${fileExt}`;
     const { error: uploadError } = await supabase.storage
       .from("avatars")
-      .upload(fileName, p_image, { upsert: true });
+      .upload(fileName, avatar, { upsert: true });
 
     if (!uploadError) {
       const { data: urlData } = supabase.storage
@@ -156,50 +164,16 @@ export const createUserAsAdmin = async (
   return data;
 };
 
-/** Public signup from the login page (creates auth user; trigger creates profile). */
-export const signup = async (
-  email,
-  password,
-  firstname,
-  lastname,
-  p_image,
-  role
-) => {
-  const { data, error } = await supabase.auth.signUp({
-    email,
-    password,
-    options: {
-      data: {
-        first_name: firstname,
-        last_name: lastname,
-        role: role || "teacher",
-      },
-    },
+/** Sets a new password for someone else. Admin only: the Edge Function checks it. */
+export const setUserPassword = async (userId, password) => {
+  if (!isValidPassword(password)) throw new Error(`Password: ${PASSWORD_HINT}`);
+  const { error } = await supabase.functions.invoke("set-user-password", {
+    body: { user_id: userId, password },
   });
-
   if (error) {
-    throw new Error(error.message || "Signup failed");
+    const body = error instanceof FunctionsHttpError ? await error.context.json().catch(() => ({})) : {};
+    throw new Error(body.error || error.message);
   }
-
-  if (data.user && p_image && typeof p_image.name === "string") {
-    const fileExt = p_image.name.split(".").pop();
-    const fileName = `${data.user.id}/avatar.${fileExt}`;
-    const { error: uploadError } = await supabase.storage
-      .from("avatars")
-      .upload(fileName, p_image, { upsert: true });
-
-    if (!uploadError) {
-      const { data: urlData } = supabase.storage
-        .from("avatars")
-        .getPublicUrl(fileName);
-      await supabase
-        .from("profiles")
-        .update({ avatar_url: urlData.publicUrl })
-        .eq("id", data.user.id);
-    }
-  }
-
-  return data;
 };
 
 export const updatePassword = async (email, password) => {
@@ -208,12 +182,13 @@ export const updatePassword = async (email, password) => {
 };
 
 export const sendPasswordResetOtp = async (email) => {
-  const { error } = await supabase.auth.signInWithOtp({
-    email,
-    options: {
-      shouldCreateUser: false,
-    },
+  const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
+    redirectTo: `${window.location.origin}/forgot-password/verify`,
   });
+
+  if (error?.status === 429) {
+    throw new Error("A code was requested a moment ago. Please wait a minute and try again.");
+  }
 
   // Never say whether the account exists: only connection and server problems are reported.
   if (error && (!error.status || error.status >= 500)) {
@@ -224,9 +199,9 @@ export const sendPasswordResetOtp = async (email) => {
 export const verifyPasswordResetOtp = async (email, token) => {
   passwordReset.active = true;
   const { data, error } = await supabase.auth.verifyOtp({
-    email,
-    token,
-    type: "email",
+    email: email.trim(),
+    token: token.trim(),
+    type: "recovery",
   });
 
   if (error) {
@@ -244,16 +219,18 @@ export const verifyPasswordResetOtp = async (email, token) => {
     .select("role")
     .eq("id", data.session.user.id)
     .maybeSingle();
-  if (profile?.role !== "admin") {
+  if (!isStaffRole(profile?.role)) {
     await supabase.auth.signOut({ scope: "local" });
     passwordReset.active = false;
-    throw new Error("Only admin accounts can reset their password here.");
+    throw new Error("Students and library members reset their password in the app.");
   }
 };
 
 export const resetPasswordWithOtp = async (newPassword) => {
+  // Choosing a password here also ends the "change it at first sign-in" requirement.
   const { error } = await supabase.auth.updateUser({
     password: newPassword,
+    data: { must_change_password: false },
   });
 
   if (error) {

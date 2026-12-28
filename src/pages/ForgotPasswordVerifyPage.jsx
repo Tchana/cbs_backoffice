@@ -5,7 +5,9 @@ import {
   resetPasswordWithOtp,
   verifyPasswordResetOtp,
 } from "../services/AuthenticationManagement";
-import * as Components from "../components/authentication/Components";
+import AuthLayout from "../components/authentication/AuthLayout";
+import { authButton, authError, authInput, authLink } from "../components/authentication/authStyles";
+import { PASSWORD_HINT, isValidPassword } from "../lib/auth";
 
 const ForgotPasswordVerifyPage = () => {
   const navigate = useNavigate();
@@ -29,6 +31,11 @@ const ForgotPasswordVerifyPage = () => {
       return;
     }
 
+    if (!isValidPassword(newPassword)) {
+      setError(PASSWORD_HINT);
+      return;
+    }
+
     if (newPassword !== confirmPassword) {
       setError("Passwords do not match.");
       return;
@@ -49,58 +56,52 @@ const ForgotPasswordVerifyPage = () => {
   };
 
   return (
-    <Components.Container>
-      <Components.SignInContainer $signIn>
-        <Components.Form onSubmit={handleSubmit}>
-          <Components.Title>Verify OTP</Components.Title>
-          <p className="text-sm text-gray-600 mb-2 text-center">
-            If <strong>{emailFromQuery || "this email"}</strong> is an admin account, a code
-            was sent to it. Enter it below.
-          </p>
-          {error && <div className="text-red-500 mb-4">{error}</div>}
-          {successMessage && <div className="text-green-500 mb-4">{successMessage}</div>}
-          <Components.Input
-            type="text"
-            placeholder="OTP code"
-            value={otp}
-            onChange={(e) => setOtp(e.target.value)}
-            className="w-full h-12 px-4"
-            required
-          />
-          <Components.Input
-            type="password"
-            placeholder="New password"
-            value={newPassword}
-            onChange={(e) => setNewPassword(e.target.value)}
-            className="w-full h-12 px-4"
-            required
-          />
-          <Components.Input
-            type="password"
-            placeholder="Confirm new password"
-            value={confirmPassword}
-            onChange={(e) => setConfirmPassword(e.target.value)}
-            className="w-full h-12 px-4"
-            required
-          />
-          <Components.Button type="submit">Reset Password</Components.Button>
-          <Components.Anchor href="#" onClick={() => navigate("/forgot-password")}>
-            Back
-          </Components.Anchor>
-        </Components.Form>
-      </Components.SignInContainer>
-
-      <Components.OverlayContainer $signIn>
-        <Components.Overlay $signIn>
-          <Components.RightOverlayPanel $signIn>
-            <Components.Title>Verify OTP</Components.Title>
-            <Components.Paragraph>
-              Enter the code from your email, then set your new password.
-            </Components.Paragraph>
-          </Components.RightOverlayPanel>
-        </Components.Overlay>
-      </Components.OverlayContainer>
-    </Components.Container>
+    <AuthLayout
+      title="Choose a new password"
+      subtitle={`If ${emailFromQuery || "this email"} has an account, a 6-digit code was sent to it. It works for 10 minutes.`}
+    >
+      <form onSubmit={handleSubmit} className="space-y-4">
+        {error && <div className={authError}>{error}</div>}
+        {successMessage && <div className="text-sm text-green-700">{successMessage}</div>}
+        <input
+          type="text"
+          inputMode="numeric"
+          autoComplete="one-time-code"
+          pattern="[0-9]{6}"
+          maxLength={6}
+          placeholder="6-digit code"
+          aria-label="6-digit code"
+          value={otp}
+          onChange={(e) => setOtp(e.target.value.replace(/\D/g, "").slice(0, 6))}
+          className={authInput}
+          required
+        />
+        <input
+          type="password"
+          autoComplete="new-password"
+          placeholder="New password"
+          aria-label="New password"
+          value={newPassword}
+          onChange={(e) => setNewPassword(e.target.value)}
+          className={authInput}
+          required
+        />
+        <input
+          type="password"
+          autoComplete="new-password"
+          placeholder="Confirm new password"
+          aria-label="Confirm new password"
+          value={confirmPassword}
+          onChange={(e) => setConfirmPassword(e.target.value)}
+          className={authInput}
+          required
+        />
+        <button type="submit" className={authButton}>Reset Password</button>
+        <button type="button" className={authLink} onClick={() => navigate("/forgot-password")}>
+          Back
+        </button>
+      </form>
+    </AuthLayout>
   );
 };
 

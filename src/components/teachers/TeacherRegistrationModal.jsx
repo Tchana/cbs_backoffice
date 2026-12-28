@@ -11,6 +11,7 @@ import {
 import { useState, useRef, useEffect } from "react";
 import { createPortal } from "react-dom";
 import LoadingSpinner from "../common/LoadingSpinner";
+import EmailLanguageSelect from "../common/EmailLanguageSelect";
 import RichTextEditor from "../common/RichTextEditor";
 
 const inputClass =
@@ -55,6 +56,7 @@ const TeacherRegistrationModal = ({
   submitLabel = "Create teacher",
   isEdit = false,
   isSubmitting = false,
+  errorMessage = "",
 }) => {
   const [isDragging, setIsDragging] = useState(false);
   const [previewUrl, setPreviewUrl] = useState(
@@ -345,21 +347,14 @@ const TeacherRegistrationModal = ({
                 <SectionCard
                   icon={KeyRound}
                   title="Account access"
-                  description="Credentials for the teacher to sign in to the backoffice."
+                  description="A password is generated and emailed with the sign-in details."
                 >
                   <div className="max-w-md">
-                    <FormField
-                      label="Password"
-                      htmlFor="password"
-                      hint="Minimum 6 characters recommended."
-                    >
-                      <input
-                        id="password"
-                        type="password"
-                        value={editValues.password}
-                        onChange={(e) => handleInputChange(e, "password")}
+                    <FormField label="Email language" htmlFor="language">
+                      <EmailLanguageSelect
+                        value={editValues.language}
+                        onChange={(language) => handleInputChange({ target: { value: language } }, "language")}
                         className={inputClass}
-                        required
                       />
                     </FormField>
                   </div>
@@ -374,6 +369,7 @@ const TeacherRegistrationModal = ({
               <p className="hidden text-xs text-gray-500 sm:block">
                 Fields marked in the form are saved to the teacher profile.
               </p>
+              {errorMessage && <p className="mb-3 text-sm text-red-400">{errorMessage}</p>}
               <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
                 <button
                   type="button"

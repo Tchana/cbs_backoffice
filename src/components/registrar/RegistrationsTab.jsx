@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useState } from "react";
+import EmailLanguageSelect from "../common/EmailLanguageSelect";
 import { createUserAsAdmin } from "../../services/AuthenticationManagement";
 import { formatMoney, getBalances, getStudents, registerStudent, today } from "../../services/RegistrarManagement";
 import { CoursesPanel, FeesPanel } from "./StudentRecord";
 import { ErrorText, Field, Modal, cardClass, headClass, inputClass, primaryButton, secondaryButton, tableWrap } from "./ui";
 
-const emptyStudent = { firstName: "", lastName: "", email: "", phone: "", password: "" };
+const emptyStudent = { firstName: "", lastName: "", email: "", phone: "", language: "fr" };
 
 const RegisterModal = ({ year, students, registeredIds, onClose, onDone }) => {
   const available = students.filter((s) => !registeredIds.has(s.id));
@@ -22,10 +23,14 @@ const RegisterModal = ({ year, students, registeredIds, onClose, onDone }) => {
     let id = studentId;
     try {
       if (isNew) {
-        const created = await createUserAsAdmin(
-          student.email.trim(), student.password, student.firstName.trim(), student.lastName.trim(),
-          "student", null, student.phone.trim()
-        );
+        const created = await createUserAsAdmin({
+          email: student.email.trim(),
+          firstName: student.firstName.trim(),
+          lastName: student.lastName.trim(),
+          role: "student",
+          language: student.language,
+          phone: student.phone.trim(),
+        });
         id = created.id;
       }
       await registerStudent({ studentId: id, yearId: year.id, registeredAt: date });
@@ -72,7 +77,13 @@ const RegisterModal = ({ year, students, registeredIds, onClose, onDone }) => {
             {input("lastName", "Last name")}
             {input("email", "Email", { type: "email" })}
             {input("phone", "Phone", { required: false })}
-            {input("password", "Temporary password (min 6 characters)", { type: "password", minLength: 6, autoComplete: "new-password" })}
+            <Field label="Email language">
+              <EmailLanguageSelect
+                className={inputClass}
+                value={student.language}
+                onChange={(language) => setStudent({ ...student, language })}
+              />
+            </Field>
           </>
         ) : (
           <Field label="Student">

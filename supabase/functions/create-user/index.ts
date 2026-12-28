@@ -1,5 +1,7 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { sendWelcome } from "./send-welcome.ts";
+import { generatePassword } from "./password.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -76,7 +78,6 @@ Deno.serve(async (req) => {
     const body = await req.json();
     const {
       email,
-      password,
       first_name,
       last_name,
       role,
@@ -85,10 +86,11 @@ Deno.serve(async (req) => {
       testimony,
       journey,
     } = body;
+    const language = body.language === "en" ? "en" : "fr";
 
-    if (!email || !password || !first_name || !last_name || !role) {
+    if (!email || !first_name || !last_name || !role) {
       return new Response(
-        JSON.stringify({ error: "Missing required fields: email, password, first_name, last_name, role" }),
+        JSON.stringify({ error: "Missing required fields: email, first_name, last_name, role" }),
         { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
       );
     }
@@ -101,6 +103,7 @@ Deno.serve(async (req) => {
       );
     }
 
+    const password = generatePassword();
     const { data: newUser, error: createError } =
       await adminClient.auth.admin.createUser({
       email,
@@ -110,6 +113,8 @@ Deno.serve(async (req) => {
         first_name,
         last_name,
         role,
+        language,
+        must_change_password: true,
         phone: phone || null,
         vocation: vocation || null,
         testimony: testimony || null,
@@ -131,13 +136,42 @@ Deno.serve(async (req) => {
       if (vocation) updates.vocation = vocation;
       if (testimony) updates.testimony = testimony;
       if (journey) updates.journey = journey;
-      if (Object.keys(updates).length > 0) {
-        await adminClient.from("profiles").update(updates).eq("id", newUser.user.id);
+      const { data: saved, error: roleError } = await adminClient
+        .from("profiles")
+        .update(updates)
+        .eq("id", newUser.user.id)
+        .select("role")
+        .maybeSingle();
+      if (roleError || saved?.role !== role) {
+        // Never leave an account with the wrong role behind.
+        await adminClient.auth.admin.deleteUser(newUser.user.id);
+        return new Response(
+          JSON.stringify({ error: `The account was not created: its role could not be set (${roleError?.message ?? "unexpected role"}).` }),
+          { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        );
       }
     }
 
+    // The account exists from here on: a mail problem is reported, never turned into a failure.
+    let emailSent = false;
+    let emailError: string | undefined;
+    try {
+      await sendWelcome({ firstName: first_name, email, password, role, language });
+      emailSent = true;
+    } catch (error) {
+      console.error("[create-user] Welcome email failed:", error);
+      emailError = error instanceof Error ? error.message : "The email could not be sent.";
+    }
+
     return new Response(
-      JSON.stringify({ id: newUser.user?.id, email: newUser.user?.email }),
+      JSON.stringify({
+        id: newUser.user?.id,
+        email: newUser.user?.email,
+        emailSent,
+        emailError,
+        // Only when the person could not be emailed: the admin then hands it over.
+        temporaryPassword: emailSent ? undefined : password,
+      }),
       { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } }
     );
   } catch (err) {

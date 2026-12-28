@@ -20,6 +20,15 @@ export function isAdmin() {
 /** While true, the session opened by the emailed code does not log the person in. */
 export const passwordReset = { active: false };
 
+export const PASSWORD_HINT =
+  "At least 8 characters, with an uppercase letter, a lowercase letter, a digit and a symbol (@ $ # ! % * ? & _).";
+
+/** The installed mobile app refuses to sign in with a password that does not follow this rule. */
+export function isValidPassword(password) {
+  return /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$#!%*?&_])[A-Za-z\d@#$!%*?&_].{7,}$/.test(password ?? "")
+    && password === password.trim();
+}
+
 /** Only these roles may use the backoffice. */
 export function isStaffRole(role) {
   return ["admin", "teacher"].includes(String(role ?? "").trim().toLowerCase());

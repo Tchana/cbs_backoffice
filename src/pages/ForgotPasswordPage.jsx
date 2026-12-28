@@ -2,7 +2,8 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useApiLoader } from "../contexts/ApiLoaderContext";
 import { sendPasswordResetOtp } from "../services/AuthenticationManagement";
-import * as Components from "../components/authentication/Components";
+import AuthLayout from "../components/authentication/AuthLayout";
+import { authButton, authError, authInput, authLink } from "../components/authentication/authStyles";
 
 const ForgotPasswordPage = () => {
   const navigate = useNavigate();
@@ -22,38 +23,26 @@ const ForgotPasswordPage = () => {
   };
 
   return (
-    <Components.Container>
-      <Components.SignInContainer $signIn>
-        <Components.Form onSubmit={handleSubmit}>
-          <Components.Title>Forgot Password</Components.Title>
-          {error && <div className="text-red-500 mb-4">{error}</div>}
-          <Components.Input
-            type="email"
-            id="email"
-            placeholder="Admin email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            className="w-full h-12 px-4"
-            required
-          />
-          <Components.Button type="submit">Send OTP</Components.Button>
-          <Components.Anchor href="#" onClick={() => navigate("/login")}>
-            Back to login
-          </Components.Anchor>
-        </Components.Form>
-      </Components.SignInContainer>
-
-      <Components.OverlayContainer $signIn>
-        <Components.Overlay $signIn>
-          <Components.RightOverlayPanel $signIn>
-            <Components.Title>Reset Password</Components.Title>
-            <Components.Paragraph>
-              Enter your admin email to receive a one-time verification code.
-            </Components.Paragraph>
-          </Components.RightOverlayPanel>
-        </Components.Overlay>
-      </Components.OverlayContainer>
-    </Components.Container>
+    <AuthLayout title="Forgot password" subtitle="Enter your email to receive a 6-digit code.">
+      <form onSubmit={handleSubmit} className="space-y-4">
+        {error && <div className={authError}>{error}</div>}
+        <input
+          type="email"
+          id="email"
+          autoComplete="username"
+          placeholder="Email"
+          aria-label="Email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          className={authInput}
+          required
+        />
+        <button type="submit" className={authButton}>Send code</button>
+        <button type="button" className={authLink} onClick={() => navigate("/login")}>
+          Back to login
+        </button>
+      </form>
+    </AuthLayout>
   );
 };
 

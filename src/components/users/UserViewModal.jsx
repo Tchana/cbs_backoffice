@@ -8,6 +8,7 @@ import {
   setUserResourceAccess,
 } from "../../services/SettingsManagement";
 import { getUserAccessStatus } from "../../services/PaymentManagement";
+import PasswordPanel from "./PasswordPanel";
 import UserPaymentsPanel from "./UserPaymentsPanel";
 import { CoursesPanel, FeesPanel } from "../registrar/StudentRecord";
 
@@ -268,6 +269,12 @@ const UserViewModal = ({ user, onClose, onAccessUpdated }) => {
                 />
               </div>
             </SectionCard>
+
+            {isAdmin() && (
+              <SectionCard title="Password">
+                <PasswordPanel userId={user.id} />
+              </SectionCard>
+            )}
 
             {showAccessControls && (
               <SectionCard title="Resource access">

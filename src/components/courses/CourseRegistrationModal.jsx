@@ -33,6 +33,8 @@ const CourseRegistrationModal = ({
   submitLabel = "Create Course",
   isEdit = false,
   isSubmitting = false,
+  errorMessage = "",
+  canPickTeacher = true,
 }) => {
   const [isDragging, setIsDragging] = useState(false);
   const [previewUrl, setPreviewUrl] = useState(
@@ -103,7 +105,7 @@ const CourseRegistrationModal = ({
     { id: 2, title: "Description", icon: FileText },
     { id: 3, title: "Overview", icon: GraduationCap },
     { id: 4, title: "Lessons", icon: Layers },
-    { id: 5, title: "Teacher", icon: User },
+    ...(canPickTeacher ? [{ id: 5, title: "Teacher", icon: User }] : []),
   ];
 
   const lessons = editValues.lessons || [];
@@ -467,6 +469,7 @@ const CourseRegistrationModal = ({
           </div>
 
           <div className="sticky bottom-0 bg-gray-800 border-t border-gray-700 px-6 py-4">
+            {errorMessage && <p className="mb-3 text-sm text-red-400">{errorMessage}</p>}
             <div className="flex justify-between items-center">
               <div>
                 {activeStep > 1 && (

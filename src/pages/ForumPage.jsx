@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Header from "../components/common/Header";
 import { useApiLoader } from "../contexts/ApiLoaderContext";
-import { GetRoomMessages, GetRooms, SendRoomMessage } from "../services/ForumManagement";
+import { isAdmin } from "../lib/auth";
+import { CreateRoom, GetRoomMessages, GetRooms, SendRoomMessage } from "../services/ForumManagement";
 import { supabase } from "../lib/supabase";
 
 const ForumPage = () => {
@@ -13,6 +14,8 @@ const ForumPage = () => {
   const [loadingMessages, setLoadingMessages] = useState(false);
   const [sending, setSending] = useState(false);
   const [currentUserId, setCurrentUserId] = useState("");
+  const [newRoom, setNewRoom] = useState(null); // { name, description } while the form is open
+  const [roomError, setRoomError] = useState("");
   const listRef = useRef(null);
 
   const selectedRoom = useMemo(
@@ -98,6 +101,19 @@ const ForumPage = () => {
     }
   };
 
+  const handleCreateRoom = async (e) => {
+    e.preventDefault();
+    setRoomError("");
+    try {
+      const room = await runWithLoader(() => CreateRoom(newRoom));
+      setNewRoom(null);
+      setSelectedRoomId(room.id);
+      await loadRooms();
+    } catch (err) {
+      setRoomError(err.message || "The room could not be created.");
+    }
+  };
+
   const getDateKey = (value) => {
     if (!value) return "";
     const d = new Date(value);
@@ -138,13 +154,44 @@ const ForumPage = () => {
           <section className="bg-gray-800/80 border border-gray-700 rounded-lg p-3 lg:col-span-1">
             <div className="flex items-center justify-between mb-3">
               <h2 className="text-white font-semibold">Rooms</h2>
-              <button
-                onClick={() => loadRooms()}
-                className="text-xs px-2 py-1 rounded bg-gray-700 text-gray-200 hover:bg-gray-600"
-              >
-                Refresh
-              </button>
+              <div className="flex gap-2">
+                {isAdmin() && (
+                  <button
+                    onClick={() => setNewRoom(newRoom ? null : { name: "", description: "" })}
+                    className="text-xs px-2 py-1 rounded bg-indigo-600 text-white hover:bg-indigo-500"
+                  >
+                    {newRoom ? "Cancel" : "New room"}
+                  </button>
+                )}
+                <button
+                  onClick={() => loadRooms()}
+                  className="text-xs px-2 py-1 rounded bg-gray-700 text-gray-200 hover:bg-gray-600"
+                >
+                  Refresh
+                </button>
+              </div>
             </div>
+            {newRoom && (
+              <form onSubmit={handleCreateRoom} className="mb-3 space-y-2">
+                <input
+                  required
+                  placeholder="Room name"
+                  value={newRoom.name}
+                  onChange={(e) => setNewRoom({ ...newRoom, name: e.target.value })}
+                  className="w-full px-3 py-2 bg-gray-700 text-white rounded-md border border-gray-600"
+                />
+                <input
+                  placeholder="Description (optional)"
+                  value={newRoom.description}
+                  onChange={(e) => setNewRoom({ ...newRoom, description: e.target.value })}
+                  className="w-full px-3 py-2 bg-gray-700 text-white rounded-md border border-gray-600"
+                />
+                {roomError && <p className="text-sm text-red-400">{roomError}</p>}
+                <button type="submit" className="px-3 py-1 text-sm bg-indigo-600 text-white rounded-md hover:bg-indigo-500">
+                  Create room
+                </button>
+              </form>
+            )}
             <div className="space-y-2">
               {rooms.length === 0 ? (
                 <p className="text-gray-400 text-sm">No forum rooms available.</p>

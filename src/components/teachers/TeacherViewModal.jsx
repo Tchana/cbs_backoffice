@@ -2,7 +2,9 @@ import { motion, AnimatePresence } from "framer-motion";
 import { BookOpen, Mail, Phone, X } from "lucide-react";
 import { createPortal } from "react-dom";
 import { useEffect } from "react";
+import { isAdmin } from "../../lib/auth";
 import RichTextDisplay from "../common/RichTextDisplay";
+import PasswordPanel from "../users/PasswordPanel";
 
 const DetailField = ({ label, value, className = "", rich = false }) => (
   <div className={className}>
@@ -160,6 +162,12 @@ const TeacherViewModal = ({ user, onClose }) => {
                   />
                 </div>
               </SectionCard>
+
+              {isAdmin() && (
+                <SectionCard title="Password" description="Set a new password and give it to the teacher">
+                  <PasswordPanel userId={user.id} />
+                </SectionCard>
+              )}
 
               <SectionCard title="Activity" description="Account and teaching activity">
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">

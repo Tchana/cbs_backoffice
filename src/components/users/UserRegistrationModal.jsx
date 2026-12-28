@@ -3,6 +3,7 @@ import { X, Upload, Image as ImageIcon } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
 import { createPortal } from "react-dom";
 import LoadingSpinner from "../common/LoadingSpinner";
+import EmailLanguageSelect from "../common/EmailLanguageSelect";
 
 const UserRegistrationModal = ({
   onClose,
@@ -196,15 +197,15 @@ const UserRegistrationModal = ({
               </div>
               {!isEdit && (
                 <div className="col-span-2">
-                  <label className="text-gray-400 text-sm">Password</label>
-                  <input
-                    type="password"
-                    id="password"
-                    value={editValues.password}
-                    onChange={(e) => handleInputChange(e, "password")}
+                  <label className="text-gray-400 text-sm">Email language</label>
+                  <EmailLanguageSelect
+                    value={editValues.language}
+                    onChange={(language) => setEditValues({ ...editValues, language })}
                     className="w-full bg-gray-700 text-white rounded-lg px-3 py-2 mt-1 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                    required
                   />
+                  <p className="mt-1 text-xs text-gray-400">
+                    A password is generated and emailed with the sign-in details.
+                  </p>
                 </div>
               )}
               <div>
@@ -217,7 +218,7 @@ const UserRegistrationModal = ({
                   <option value="teacher">teacher</option>
                   <option value="student">student</option>
                   <option value="library_user">library_user</option>
-                  {isEdit && <option value="admin">admin</option>}
+                  <option value="admin">admin</option>
                 </select>
               </div>
             </div>

@@ -21,6 +21,7 @@ import AuthPage from "./components/authentication/LoginSignup";
 import AccountInfoPage from "./pages/AccountInfoPage";
 import ForgotPasswordPage from "./pages/ForgotPasswordPage";
 import ForgotPasswordVerifyPage from "./pages/ForgotPasswordVerifyPage";
+import ChangePasswordPage from "./pages/ChangePasswordPage";
 
 // Layout component for authenticated routes
 const AuthenticatedLayout = () => (
@@ -34,7 +35,7 @@ const AuthenticatedLayout = () => (
       
       <Routes>
         <Route path="/overview" element={<OverviewPage />} />
-        <Route path="/admin" element={<AdminPage />} />
+        <Route path="/admin" element={<AdminRoute><AdminPage /></AdminRoute>} />
         <Route path="/users" element={<UsersPage />} />
         <Route path="/students" element={<Navigate to="/users" replace />} />
         <Route path="/teachers" element={<TeacherPage />} />
@@ -62,6 +63,7 @@ const AuthenticatedLayout = () => (
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
+  const [mustChangePassword, setMustChangePassword] = useState(false);
   const staffUserId = useRef(null);
 
   useEffect(() => {
@@ -104,6 +106,7 @@ function App() {
 
       localStorage.setItem("authToken", session.access_token);
       localStorage.setItem("auth", "true");
+      setMustChangePassword(session.user.user_metadata?.must_change_password === true);
       setIsAuthenticated(true);
     };
 
@@ -149,11 +152,14 @@ function App() {
 
   if (isLoading) {
     return (
-      <div className="flex h-screen items-center justify-center bg-gray-900">
-        <div className="text-white text-xl">Loading...</div>
+      <div className="flex h-screen flex-col items-center justify-center gap-6 bg-[#4A2C0A]">
+        <img src="/cbs-logo.png" alt="Center for Biblical Studies" className="w-64 max-w-[70%] animate-pulse" />
+        <div className="text-sm text-[#F0C040]">Loading...</div>
       </div>
     );
   }
+
+  if (isAuthenticated && mustChangePassword) return <ChangePasswordPage />;
 
   return (
     <Routes>

@@ -11,6 +11,22 @@ export const GetRooms = async () => {
   return data || [];
 };
 
+/** Admin only. The room of a course is created by the database together with the course. */
+export const CreateRoom = async ({ name, description }) => {
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user?.id) throw new Error("Not authenticated");
+
+  const { data, error } = await supabase
+    .from("rooms")
+    .insert({ name: name.trim(), description: description.trim() || null, created_by: user.id })
+    .select("id")
+    .single();
+  if (error) throw new Error(error.message);
+  return data;
+};
+
 export const GetRoomMessages = async (roomId) => {
   if (!roomId) return [];
 

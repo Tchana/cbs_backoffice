@@ -21,6 +21,7 @@ const TeacherTable = ({ updateUserStats }) => {
   const [editingUserId, setEditingUserId] = useState(null);
   const [editValues, setEditValues] = useState({});
   const [isSavingEdit, setIsSavingEdit] = useState(false);
+  const [formError, setFormError] = useState("");
   const confirmButtonRef = useRef(null);
   const usersPerPage = 10;
   const [viewingUser, setViewingUser] = useState(null);
@@ -61,6 +62,7 @@ const TeacherTable = ({ updateUserStats }) => {
 
   // Start registering
   const handleRegistrationClick = () => {
+    setFormError("");
     setRegistrationUserId(true);
     setEditValues({
       firstName: "",
@@ -70,7 +72,7 @@ const TeacherTable = ({ updateUserStats }) => {
       vocation: "",
       testimony: "",
       journey: "",
-      password: "",
+      language: "fr",
     });
   };
 
@@ -84,20 +86,22 @@ const TeacherTable = ({ updateUserStats }) => {
 
   // Confirm Registration
   const handleConfirmRegistration = async () => {
+    setFormError("");
+    setIsSavingEdit(true);
     try {
       await runWithLoader(() =>
-        createUserAsAdmin(
-          editValues.email,
-          editValues.password,
-          editValues.firstName,
-          editValues.lastName,
-          "teacher",
-          editValues.p_image || null,
-          editValues.phone,
-          editValues.vocation,
-          editValues.testimony,
-          editValues.journey
-        )
+        createUserAsAdmin({
+          email: editValues.email,
+          firstName: editValues.firstName,
+          lastName: editValues.lastName,
+          role: "teacher",
+          language: editValues.language,
+          avatar: editValues.p_image || null,
+          phone: editValues.phone,
+          vocation: editValues.vocation,
+          testimony: editValues.testimony,
+          journey: editValues.journey,
+        })
       );
       const updatedUsers = await runWithLoader(() => GetUsers());
       const teacherUsers = updatedUsers.filter((user) => user.role === "teacher");
@@ -107,11 +111,15 @@ const TeacherTable = ({ updateUserStats }) => {
       setRegistrationUserId(false);
     } catch (error) {
       console.error("Error registering user:", error);
+      setFormError(error.message || "The account could not be created.");
+    } finally {
+      setIsSavingEdit(false);
     }
   };
 
   // Start Editing
   const handleEditClick = (user) => {
+    setFormError("");
     setEditingUserId(user.id);
     setEditValues({
       firstName: user.firstName,
@@ -164,6 +172,7 @@ const TeacherTable = ({ updateUserStats }) => {
       handleCloseModal();
     } catch (error) {
       console.error("Error editing user:", error);
+      setFormError(error.message || "The changes could not be saved.");
     } finally {
       setIsSavingEdit(false);
     }
@@ -308,6 +317,7 @@ const TeacherTable = ({ updateUserStats }) => {
             submitLabel={editingUserId ? "Save changes" : "Create teacher"}
             isEdit={Boolean(editingUserId)}
             isSubmitting={isSavingEdit}
+            errorMessage={formError}
           />
         )}
       </AnimatePresence>

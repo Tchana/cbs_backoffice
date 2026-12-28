@@ -12,7 +12,7 @@ import {
 import CourseRegistrationModal from "./CourseRegistrationModal";
 import CourseViewModal from "./CourseViewModal";
 
-import { isAdmin } from "../../lib/auth";
+import { canManageCourse, isAdmin } from "../../lib/auth";
 import { useApiLoader } from "../../contexts/ApiLoaderContext";
 
 const CoursesTable = ({ updateCourseStats }) => {
@@ -28,6 +28,7 @@ const CoursesTable = ({ updateCourseStats }) => {
   const [editingCourseId, setEditingCourseId] = useState(null);
   const [editValues, setEditValues] = useState({});
   const [isSavingEdit, setIsSavingEdit] = useState(false);
+  const [formError, setFormError] = useState("");
   const [popUpState, setPopUpState] = useState(false);
   const confirmButtonRef = useRef(null);
   const coursesPerPage = 10;
@@ -96,6 +97,7 @@ const CoursesTable = ({ updateCourseStats }) => {
 
   // Start registering
   const handleCourseCreationClick = () => {
+    setFormError("");
     setRegistrationUserId(true);
     setEditValues({
       coverImage: null,
@@ -104,7 +106,8 @@ const CoursesTable = ({ updateCourseStats }) => {
       learningObjectives: "",
       overviewVideos: [],
       lessons: [],
-      teacherId: "",
+      // A teacher creates courses in their own name; an admin picks the teacher.
+      teacherId: isAdmin() ? "" : localStorage.getItem("userId") ?? "",
       teacherFirstName: "",
       teacherLastName: "",
       teacherEmail: "",
@@ -121,6 +124,8 @@ const CoursesTable = ({ updateCourseStats }) => {
 
   // Confirm Registration
   const handleConfirmRegistration = async () => {
+    setFormError("");
+    setIsSavingEdit(true);
     try {
       const updatedCourses = await runWithLoader(async () => {
         await CreateCourse({
@@ -141,11 +146,15 @@ const CoursesTable = ({ updateCourseStats }) => {
       setEditValues({});
     } catch (error) {
       console.error("Error creating course:", error);
+      setFormError(error.message || "The course could not be created.");
+    } finally {
+      setIsSavingEdit(false);
     }
   };
 
   // Start Editing
   const handleEditClick = (course) => {
+    setFormError("");
     setEditingCourseId(course.id);
     setEditValues({
       title: course.title ?? "",
@@ -190,6 +199,7 @@ const CoursesTable = ({ updateCourseStats }) => {
       setEditValues({});
     } catch (error) {
       console.error("Error editing course:", error);
+      setFormError(error.message || "The changes could not be saved.");
     } finally {
       setIsSavingEdit(false);
     }
@@ -350,14 +360,13 @@ const CoursesTable = ({ updateCourseStats }) => {
               >
                 <RefreshCw size={24} />
               </button>
-              {isAdmin() && (
-                <button
-                  onClick={handleCourseCreationClick}
-                  className="text-indigo-400 hover:text-indigo-300"
-                >
-                  <Plus size={30} />
-                </button>
-              )}
+              <button
+                onClick={handleCourseCreationClick}
+                className="text-indigo-400 hover:text-indigo-300"
+                aria-label="Add course"
+              >
+                <Plus size={30} />
+              </button>
             </div>
           </div>
 
@@ -377,6 +386,8 @@ const CoursesTable = ({ updateCourseStats }) => {
                 submitLabel={editingCourseId ? "Save changes" : "Create Course"}
                 isEdit={Boolean(editingCourseId)}
                 isSubmitting={isSavingEdit}
+                errorMessage={formError}
+                canPickTeacher={isAdmin()}
               />
             )}
           </AnimatePresence>
@@ -472,7 +483,7 @@ const CoursesTable = ({ updateCourseStats }) => {
                           >
                             <Eye size={18} />
                           </button>
-                          {isAdmin() && (
+                          {canManageCourse(course) && (
                             <>
                               <button
                                 onClick={() => handleEditClick(course)}
@@ -481,13 +492,15 @@ const CoursesTable = ({ updateCourseStats }) => {
                               >
                                 <Edit size={18} />
                               </button>
-                              <button
-                                onClick={() => handleDeleteClick(course)}
-                                className="text-red-400 hover:text-red-300"
-                                aria-label="Delete course"
-                              >
-                                <Trash2 size={18} />
-                              </button>
+                              {isAdmin() && (
+                                <button
+                                  onClick={() => handleDeleteClick(course)}
+                                  className="text-red-400 hover:text-red-300"
+                                  aria-label="Delete course"
+                                >
+                                  <Trash2 size={18} />
+                                </button>
+                              )}
                               <button
                                 onClick={() => handleToggleCourseActive(course)}
                                 className="ml-2 text-yellow-400 hover:text-yellow-300 text-xs"

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import Header from "../components/common/Header";
+import { canManageCourse, isAdmin } from "../lib/auth";
 import { useApiLoader } from "../contexts/ApiLoaderContext";
 import { GetCourses } from "../services/CourseManagement";
 import {
@@ -22,6 +23,11 @@ const AnnouncementsPage = () => {
   const [saving, setSaving] = useState(false);
   const [actor, setActor] = useState({ id: "", role: "" });
 
+  // Only an admin writes to the whole school; a teacher writes for their own courses.
+  const manageableCourses = courses.filter(canManageCourse);
+  const canEditAnnouncement = (announcement) =>
+    isAdmin() || manageableCourses.some((c) => c.id === announcement.course_id);
+
   const canDeleteAnnouncement = (announcement) =>
     actor.role === "admin" || announcement.created_by === actor.id;
 
@@ -40,8 +46,8 @@ const AnnouncementsPage = () => {
   }, []);
 
   const canSubmit = useMemo(
-    () => title.trim().length > 0 && body.trim().length > 0,
-    [title, body]
+    () => title.trim().length > 0 && body.trim().length > 0 && (isAdmin() || courseId !== ""),
+    [title, body, courseId]
   );
 
   const handleCreate = async (e) => {
@@ -137,8 +143,8 @@ const AnnouncementsPage = () => {
                 onChange={(e) => setCourseId(e.target.value)}
                 className="px-3 py-2 bg-gray-700 text-white rounded-md"
               >
-                <option value="">Global (all students)</option>
-                {courses.map((c) => (
+                <option value="">{isAdmin() ? "Global (all students)" : "Choose one of your courses"}</option>
+                {manageableCourses.map((c) => (
                   <option key={c.id} value={c.id}>
                     {c.title}
                   </option>
@@ -201,7 +207,8 @@ const AnnouncementsPage = () => {
                     <select
                       value={a.visible_for_days || 7}
                       onChange={(e) => updateVisibleWindow(a, e.target.value)}
-                      className="px-3 py-1 text-xs bg-gray-600 text-white rounded-md"
+                      disabled={!canEditAnnouncement(a)}
+                      className="disabled:opacity-50 px-3 py-1 text-xs bg-gray-600 text-white rounded-md"
                     >
                       <option value={1}>1 day</option>
                       <option value={3}>3 days</option>
@@ -211,7 +218,8 @@ const AnnouncementsPage = () => {
                     </select>
                     <button
                       onClick={() => togglePublished(a)}
-                      className="px-3 py-1 text-xs bg-yellow-600 text-white rounded-md hover:bg-yellow-500"
+                      disabled={!canEditAnnouncement(a)}
+                      className="disabled:opacity-50 disabled:cursor-not-allowed px-3 py-1 text-xs bg-yellow-600 text-white rounded-md hover:bg-yellow-500"
                     >
                       {a.published ? "Unpublish" : "Publish"}
                     </button>

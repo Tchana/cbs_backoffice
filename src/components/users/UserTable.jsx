@@ -6,6 +6,7 @@ import { editUser, deleteUser } from "../../services/UsersManagement";
 import { createUserAsAdmin } from "../../services/AuthenticationManagement";
 import UserRegistrationModal from "./UserRegistrationModal";
 import UserViewModal from "./UserViewModal";
+import { isAdmin } from "../../lib/auth";
 import { useApiLoader } from "../../contexts/ApiLoaderContext";
 
 const UsersTable = ({ updateUserStats, activeTab = "both" }) => {
@@ -74,12 +75,13 @@ const UsersTable = ({ updateUserStats, activeTab = "both" }) => {
       : activeTab === "library_user"
       ? "library_user"
       : "student";
+    setEditError("");
     setRegistrationUserId(true);
     setEditValues({
       firstName: "",
       lastName: "",
       email: "",
-      password: "",
+      language: "fr",
       role: defaultRole,
     });
   };
@@ -95,36 +97,24 @@ const UsersTable = ({ updateUserStats, activeTab = "both" }) => {
 
   // Confirm Registration
   const handleConfirmRegistration = async () => {
+    setEditError("");
+    setIsSavingEdit(true);
     try {
-      const created = await runWithLoader(() =>
-        createUserAsAdmin(
-          editValues.email,
-          editValues.password,
-          editValues.firstName,
-          editValues.lastName,
-          editValues.role ||
+      await runWithLoader(() =>
+        createUserAsAdmin({
+          email: editValues.email,
+          firstName: editValues.firstName,
+          lastName: editValues.lastName,
+          language: editValues.language,
+          role: editValues.role ||
             (activeTab === "admin"
               ? "admin"
               : activeTab === "library_user"
               ? "library_user"
               : "student"),
-          editValues.p_image || null
-        )
+          avatar: editValues.p_image || null,
+        })
       );
-
-      if (created?.id) {
-        await runWithLoader(() =>
-          editUser(
-            created.id,
-            undefined,
-            undefined,
-            undefined,
-            editValues.role,
-            undefined,
-            undefined
-          )
-        );
-      }
 
       const updatedUsers = await runWithLoader(() => GetUsers());
       const tabUsers = updatedUsers.filter(matchesActiveTab);
@@ -134,6 +124,9 @@ const UsersTable = ({ updateUserStats, activeTab = "both" }) => {
       setRegistrationUserId(false);
     } catch (error) {
       console.error("Error registering user:", error);
+      setEditError(error.message || "The account could not be created.");
+    } finally {
+      setIsSavingEdit(false);
     }
   };
 
@@ -331,12 +324,15 @@ const UsersTable = ({ updateUserStats, activeTab = "both" }) => {
           >
             <RefreshCw size={24} />
           </button>
-          <button
-            onClick={handleRegistrationClick}
-            className="text-indigo-400 hover:text-indigo-300"
-          >
-            <Plus size={30} />
-          </button>
+          {isAdmin() && (
+            <button
+              onClick={handleRegistrationClick}
+              className="text-indigo-400 hover:text-indigo-300"
+              aria-label="Add user"
+            >
+              <Plus size={30} />
+            </button>
+          )}
         </div>
       </div>
 
@@ -435,18 +431,24 @@ const UsersTable = ({ updateUserStats, activeTab = "both" }) => {
                       >
                         <Eye size={18} />
                       </button>
-                      <button
-                        onClick={() => handleEditClick(user)}
-                        className="text-indigo-400 hover:text-indigo-300 mr-2"
-                      >
-                        <Edit size={18} />
-                      </button>
-                      <button
-                        onClick={() => handleDeleteClick(user)}
-                        className="text-red-400 hover:text-red-300"
-                      >
-                        <Trash2 size={18} />
-                      </button>
+                      {isAdmin() && (
+                        <>
+                          <button
+                            onClick={() => handleEditClick(user)}
+                            className="text-indigo-400 hover:text-indigo-300 mr-2"
+                            aria-label="Edit user"
+                          >
+                            <Edit size={18} />
+                          </button>
+                          <button
+                            onClick={() => handleDeleteClick(user)}
+                            className="text-red-400 hover:text-red-300"
+                            aria-label="Delete user"
+                          >
+                            <Trash2 size={18} />
+                          </button>
+                        </>
+                      )}
                     </>
                   )}
                 </td>

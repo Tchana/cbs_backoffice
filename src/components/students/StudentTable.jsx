@@ -66,7 +66,6 @@ const StudentTable = ({ updateUserStats }) => {
       firstName: "",
       lastName: "",
       email: "",
-      password: "",
     });
   };
 
@@ -82,14 +81,13 @@ const StudentTable = ({ updateUserStats }) => {
   const handleConfirmRegistration = async () => {
     try {
       await runWithLoader(() =>
-        createUserAsAdmin(
-          editValues.email,
-          editValues.password,
-          editValues.firstName,
-          editValues.lastName,
-          "student",
-          editValues.p_image || null
-        )
+        createUserAsAdmin({
+          email: editValues.email,
+          firstName: editValues.firstName,
+          lastName: editValues.lastName,
+          role: "student",
+          avatar: editValues.p_image || null,
+        })
       );
       const updatedUsers = await runWithLoader(() => GetUsers());
       const studentUsers = updatedUsers.filter((user) => user.role === "student");
